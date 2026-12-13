@@ -32,11 +32,14 @@ export function useActiveSection(ids: readonly string[], initial: string) {
       if (!frame) frame = window.requestAnimationFrame(pick)
     }
 
+    const scroller = document.querySelector('[data-scroller]')
     pick()
+    scroller?.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
     window.addEventListener('hashchange', schedule)
     return () => {
+      scroller?.removeEventListener('scroll', schedule)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       window.removeEventListener('hashchange', schedule)

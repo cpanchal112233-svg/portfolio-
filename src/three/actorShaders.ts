@@ -5,6 +5,7 @@ export const actorVertexShader = /* glsl */ `
   uniform float uPulse;
   uniform float uActPhase;
   uniform float uActType;
+  uniform float uTalk;
 
   varying vec2 vUv;
 
@@ -22,16 +23,23 @@ export const actorVertexShader = /* glsl */ `
     float leftArm = smoothstep(0.05, 0.35, 0.5 - uv.x);
     float rightArm = smoothstep(0.05, 0.35, uv.x - 0.5);
 
-    float head = region(h, 0.78, 1.0);
     float chest = region(h, 0.52, 0.82);
     float arms = region(h, 0.48, 0.88) * (leftArm + rightArm);
     float hips = region(h, 0.28, 0.52);
     float legs = region(h, 0.0, 0.35);
 
-    // Presenter idle: subtle weight shift while speaking.
-    p.x += sin(uTime * 0.95 + h * 2.2) * 0.022 * h * uBreath;
-    p.y += sin(uTime * 1.55) * 0.014 * h * uBreath;
-    p.z += sin(uTime * 0.85 + h * 2.4) * 0.032 * h * uBreath;
+    // Presenter idle: breath, a small head sway, and a jaw that follows the voice.
+    p.x += sin(uTime * 0.95 + h * 2.2) * 0.018 * h * uBreath;
+    p.y += sin(uTime * 1.35) * 0.012 * h * uBreath;
+    p.z += sin(uTime * 0.85 + h * 2.4) * 0.02 * h * uBreath;
+
+    float head = region(h, 0.8, 0.98);
+    p.x += sin(uTime * 0.55) * 0.012 * head;
+    p.y += sin(uTime * 1.8) * (0.006 + uTalk * 0.01) * head;
+
+    float jaw = smoothstep(0.828, 0.842, h) * (1.0 - smoothstep(0.854, 0.872, h));
+    jaw *= 1.0 - smoothstep(0.045, 0.14, abs(side));
+    p.y -= uTalk * 0.03 * jaw;
 
     // Presentation beats — gestures aim toward the reading column on the left.
     if (uActType < 0.5) {
@@ -83,6 +91,7 @@ export const actorFragmentShader = /* glsl */ `
   uniform sampler2D uTexA;
   uniform sampler2D uTexB;
   uniform float uMix;
+  uniform float uBlink;
 
   varying vec2 vUv;
 
@@ -94,6 +103,12 @@ export const actorFragmentShader = /* glsl */ `
     if (color.a < 0.01) {
       discard;
     }
+
+    // A short lid over the eyes. The band is the face on these full-body poses.
+    float eyeY = smoothstep(0.886, 0.894, vUv.y) * (1.0 - smoothstep(0.902, 0.91, vUv.y));
+    float eyeX = 1.0 - smoothstep(0.07, 0.16, abs(vUv.x - 0.5));
+    float lid = eyeY * eyeX * smoothstep(0.2, 0.9, uBlink);
+    color.rgb = mix(color.rgb, color.rgb * vec3(0.22, 0.18, 0.16), lid);
 
     gl_FragColor = color;
   }

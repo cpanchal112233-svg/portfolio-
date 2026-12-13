@@ -23,10 +23,10 @@ function hasWebGL() {
   }
 }
 
-function Still({ emphasis }: { emphasis: Emphasis }) {
+function Still({ emphasis, speaking }: { emphasis: Emphasis; speaking: boolean }) {
   return (
     <img
-      className="guide-still"
+      className={speaking ? 'guide-still is-speaking' : 'guide-still'}
       alt=""
       src={POSES[emphasis]}
       width={760}
@@ -40,49 +40,43 @@ type ActorStageProps = {
   emphasis: Emphasis
   beatKey: string
   playing: boolean
+  speaking: boolean
+  talkRef: { current: number }
+  compact: boolean
 }
 
-type StageMode = 'pending' | 'off' | 'still' | 'live'
+type StageMode = 'pending' | 'still' | 'live'
 
-export function ActorStage({ emphasis, beatKey, playing }: ActorStageProps) {
+export function ActorStage({ emphasis, beatKey, playing, speaking, talkRef, compact }: ActorStageProps) {
   const progressRef = useRef(0)
   const [mode, setMode] = useState<StageMode>('pending')
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const wide = window.matchMedia('(min-width: 1100px)')
 
     const update = () => {
-      if (!wide.matches) {
-        setMode('off')
-        return
-      }
-      setMode(!motion.matches && hasWebGL() ? 'live' : 'still')
+      setMode(motion.matches || !hasWebGL() ? 'still' : 'live')
     }
 
     update()
     motion.addEventListener('change', update)
-    wide.addEventListener('change', update)
-    return () => {
-      motion.removeEventListener('change', update)
-      wide.removeEventListener('change', update)
-    }
+    return () => motion.removeEventListener('change', update)
   }, [])
 
-  if (mode === 'off') return null
-  if (mode !== 'live') return <Still emphasis={emphasis} />
+  if (mode !== 'live') return <Still emphasis={emphasis} speaking={speaking} />
 
   return (
     <div className="actor-canvas">
-      <ErrorBoundary fallback={<Still emphasis={emphasis} />} onError={() => setMode('still')}>
-        <Suspense fallback={<Still emphasis={emphasis} />}>
+      <ErrorBoundary fallback={<Still emphasis={emphasis} speaking={speaking} />} onError={() => setMode('still')}>
+        <Suspense fallback={<Still emphasis={emphasis} speaking={speaking} />}>
           <ActorScene
             progressRef={progressRef}
             emphasis={emphasis}
             beatKey={beatKey}
             beatIndex={0}
-            layout="rail"
+            layout={compact ? 'dock' : 'rail'}
             playing={playing}
+            talkRef={talkRef}
           />
         </Suspense>
       </ErrorBoundary>

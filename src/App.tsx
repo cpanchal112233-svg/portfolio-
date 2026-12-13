@@ -23,16 +23,24 @@ function ScrollProgress() {
     const bar = barRef.current
     if (!bar) return
 
+    const scroller = document.querySelector<HTMLElement>('[data-scroller]')
+
     const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      const value = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+      const nested = scroller && scroller.scrollHeight > scroller.clientHeight + 2
+      const max = nested
+        ? scroller.scrollHeight - scroller.clientHeight
+        : document.documentElement.scrollHeight - window.innerHeight
+      const position = nested ? scroller.scrollTop : window.scrollY
+      const value = max > 0 ? Math.min(1, Math.max(0, position / max)) : 0
       bar.style.transform = `scaleX(${value})`
     }
 
     update()
+    scroller?.addEventListener('scroll', update, { passive: true })
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
     return () => {
+      scroller?.removeEventListener('scroll', update)
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
@@ -155,7 +163,7 @@ function App() {
       </header>
 
       <div className="layout">
-        <main id="content">
+        <main id="content" data-scroller>
           <section className="hero" id="about" aria-labelledby="profile-name">
             <p className="kicker">{profile.location}</p>
             <h1 id="profile-name">{profile.name}</h1>
@@ -314,12 +322,8 @@ function App() {
               ))}
             </div>
           </section>
-        </main>
 
-        <GuideRail section={active} />
-      </div>
-
-      <footer className="site-footer">
+          <footer className="site-footer">
         <div className="footer-inner">
           <p className="footer-name">{profile.name}</p>
           <p>Software Engineer · {profile.location}</p>
@@ -346,7 +350,11 @@ function App() {
             </li>
           </ul>
         </div>
-      </footer>
+          </footer>
+        </main>
+
+        <GuideRail section={active} />
+      </div>
     </div>
   )
 }

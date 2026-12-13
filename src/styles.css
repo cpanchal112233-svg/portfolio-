@@ -31,6 +31,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: clip;
   background:
     radial-gradient(900px 420px at 0% -10%, rgba(11, 83, 64, 0.07), transparent 55%),
     var(--bg);
@@ -242,7 +243,7 @@ main > section + section {
 }
 
 .guide {
-  display: none;
+  display: block;
 }
 
 /* ——— Hero ——— */
@@ -751,18 +752,30 @@ main > section + section {
 
 /* ——— Guide ——— */
 .guide-panel {
+  display: flex;
+  flex-wrap: wrap;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 28px;
+  border-radius: 22px;
   background:
-    radial-gradient(ellipse at 50% 82%, rgba(27, 25, 21, 0.14), transparent 46%),
+    radial-gradient(ellipse at 18% 80%, rgba(27, 25, 21, 0.12), transparent 42%),
     linear-gradient(180deg, #fbf9f3 0%, #e7e0d2 100%);
 }
 
 .guide-frame {
-  height: min(56vh, 500px);
-  max-height: calc(100vh - var(--nav-h) - 9.5rem);
-  min-height: 280px;
+  width: 108px;
+  height: 156px;
+  flex: none;
+  min-height: 0;
+}
+
+.guide-side {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  background: rgba(255, 252, 246, 0.82);
 }
 
 .guide-still,
@@ -775,7 +788,12 @@ main > section + section {
 
 .guide-still {
   object-fit: contain;
-  object-position: center bottom;
+  object-position: center 18%;
+}
+
+.guide-still.is-speaking {
+  animation: guide-breathe 2.6s ease-in-out infinite;
+  transform-origin: center 30%;
 }
 
 .actor-canvas {
@@ -784,12 +802,69 @@ main > section + section {
 
 .guide-cue {
   margin: 0;
-  padding: 0.85rem 1.1rem 1rem;
-  border-top: 1px solid var(--line);
-  background: rgba(255, 252, 246, 0.78);
+  max-height: 4.8rem;
+  overflow: hidden;
+  padding: 0.75rem 0.8rem 0.45rem;
   color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.4;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.guide-cue.is-speaking::before {
+  content: '';
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: guide-pulse 1.4s ease-out infinite;
+}
+
+.guide-word.is-current {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.guide-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0 0.7rem 0.7rem;
+}
+
+.guide-btn {
+  min-height: 36px;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid rgba(27, 25, 21, 0.18);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+
+.guide-btn:hover {
+  border-color: var(--ink);
+}
+
+.guide-btn.is-primary {
+  flex: 1 0 100%;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+@keyframes guide-breathe {
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes guide-pulse {
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
 }
 
 /* ——— Footer ——— */
@@ -845,13 +920,107 @@ main > section + section {
   }
 }
 
+@media (max-width: 1099px) {
+  .page {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .layout {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  main#content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 0 max(1.15rem, env(safe-area-inset-right)) 1rem max(1.15rem, env(safe-area-inset-left));
+    scroll-padding-top: 0.75rem;
+  }
+
+  .hero {
+    display: block;
+  }
+
+  .hero-portrait {
+    display: none;
+  }
+
+  .guide {
+    flex: none;
+    margin: 0 0.65rem max(0.65rem, env(safe-area-inset-bottom));
+  }
+
+  .guide-frame {
+    width: 92px;
+    height: 128px;
+  }
+
+  .guide-cue {
+    max-height: 3.4rem;
+    padding: 0.45rem 0.6rem 0.2rem;
+  }
+
+  .guide-controls {
+    gap: 0.28rem;
+    padding: 0 0.5rem 0.45rem;
+  }
+
+  .guide-btn {
+    min-height: 32px;
+  }
+
+  main .site-footer {
+    margin-left: calc(-1 * max(1.15rem, env(safe-area-inset-left)));
+    margin-right: calc(-1 * max(1.15rem, env(safe-area-inset-right)));
+  }
+}
+
 @media (min-width: 1100px) {
+  .page {
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 280px;
     column-gap: 3rem;
     align-items: start;
     padding-top: 0.25rem;
+  }
+
+  main#content {
+    overflow: visible;
+    padding: 0;
+  }
+
+  .guide-panel {
+    display: block;
+  }
+
+  .guide-frame {
+    width: auto;
+    height: min(46vh, 420px);
+    max-height: calc(100vh - var(--nav-h) - 14rem);
+    min-height: 240px;
+  }
+
+  .guide-side {
+    background: rgba(255, 252, 246, 0.86);
+  }
+
+  .guide-still {
+    object-position: center bottom;
   }
 
   .hero {
@@ -939,7 +1108,10 @@ main > section + section {
   .contact-card,
   .btn,
   .nav-links a,
-  .nav-cv {
+  .nav-cv,
+  .guide-still.is-speaking,
+  .guide-cue.is-speaking::before {
+    animation: none;
     transition: none;
   }
 }

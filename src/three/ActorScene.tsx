@@ -38,8 +38,9 @@ type StageInput = {
   emphasis: Emphasis
   beatKey: string
   beatIndex: number
-  layout?: 'backdrop' | 'rail'
+  layout?: 'backdrop' | 'rail' | 'dock'
   playing?: boolean
+  talkRef?: { current: number }
 }
 
 function stanceOffset(index: number) {
@@ -49,12 +50,20 @@ function stanceOffset(index: number) {
   }
 }
 
-function Actor({ progressRef, emphasis, beatKey, beatIndex, layout = 'backdrop' }: StageInput) {
+function framedLayout(layout: StageInput['layout']) {
+  return layout === 'rail' || layout === 'dock'
+}
+
+function Actor({ progressRef, emphasis, beatKey, beatIndex, layout = 'backdrop', talkRef }: StageInput) {
   const groupRef = useRef<THREE.Group>(null)
   const [textures, setTextures] = useState<Record<Emphasis, THREE.Texture> | null>(null)
 
   const mix = useRef(0)
   const pulse = useRef(0)
+  const talk = useRef(0)
+  const blinkClock = useRef(0.4)
+  const blinkEvery = useRef(2.8)
+  const blinkPhase = useRef(1)
   const actElapsed = useRef(ACT_DURATION)
   const actType = useRef(0)
   const currentPose = useRef<Emphasis>(emphasis)
@@ -105,6 +114,8 @@ function Actor({ progressRef, emphasis, beatKey, beatIndex, layout = 'backdrop' 
       uPulse: { value: 0 },
       uActPhase: { value: 0 },
       uActType: { value: 0 },
+      uTalk: { value: 0 },
+      uBlink: { value: 0 },
     }),
     []
   )
@@ -125,26 +136,18 @@ function Actor({ progressRef, emphasis, beatKey, beatIndex, layout = 'backdrop' 
       return
     }
 
-    // The side rail is small. A half-finished dissolve reads as a second figure,
-    // so the portrait swaps cleanly instead of crossfading.
-    if (layout === 'rail') {
-      currentPose.current = emphasis
-      pendingPose.current = null
-      uniforms.uTexA.value = textures[emphasis]
-      uniforms.uTexB.value = textures[emphasis]
-      mix.current = 0
-      uniforms.uMix.value = 0
-      return
-    }
-
-    // Restarting a cross-dissolve that is already heading to this pose leaves
-    // both poses half-drawn, which reads as a ghost beside the figure.
+    // Commit any in-flight blend before starting the next, so two poses never sit half-drawn.
     if (emphasis !== currentPose.current && emphasis !== pendingPose.current) {
+      if (pendingPose.current) {
+        currentPose.current = pendingPose.current
+        uniforms.uTexA.value = textures[currentPose.current]
+      }
       pendingPose.current = emphasis
       uniforms.uTexB.value = textures[emphasis]
       mix.current = 0
+      uniforms.uMix.value = 0
     }
-  }, [beatKey, emphasis, beatIndex, textures, uniforms, layout])
+  }, [beatKey, emphasis, beatIndex, textures, uniforms])
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime
@@ -162,13 +165,27 @@ function Actor({ progressRef, emphasis, beatKey, beatIndex, layout = 'backdrop' 
       }
     }
 
+    const framed = framedLayout(layout)
     actElapsed.current = Math.min(ACT_DURATION, actElapsed.current + delta)
-    const actT = layout === 'rail' ? 0 : easePerformance(actElapsed.current / ACT_DURATION)
+    const actT = framed ? 0 : easePerformance(actElapsed.current / ACT_DURATION)
     uniforms.uActPhase.value = actT
     uniforms.uActType.value = actType.current
 
+    const talkTarget = talkRef?.current ?? 0
+    talk.current += (talkTarget - talk.current) * Math.min(1, delta * 14)
+    uniforms.uTalk.value = talk.current
+
+    blinkClock.current += delta
+    if (blinkPhase.current >= 1 && blinkClock.current >= blinkEvery.current) {
+      blinkPhase.current = 0
+      blinkClock.current = 0
+      blinkEvery.current = 2.2 + Math.random() * 2.6
+    }
+    if (blinkPhase.current < 1) blinkPhase.current = Math.min(1, blinkPhase.current + delta / 0.16)
+    uniforms.uBlink.value = blinkPhase.current < 1 ? Math.sin(blinkPhase.current * Math.PI) : 0
+
     pulse.current = Math.max(0, pulse.current - delta * 2.2)
-    const easedPulse = layout === 'rail' ? 0 : pulse.current * pulse.current
+    const easedPulse = framed ? 0 : pulse.current * pulse.current
     uniforms.uPulse.value = easedPulse
 
     const staging = STAGING[pendingPose.current ?? currentPose.current]
@@ -177,9 +194,11 @@ function Actor({ progressRef, emphasis, beatKey, beatIndex, layout = 'backdrop' 
     uniforms.uLean.value += (leanTarget - uniforms.uLean.value) * Math.min(1, delta * 3.0)
 
     if (groupRef.current) {
-      const progress = layout === 'rail' ? 0 : progressRef.current
-      const targetRotation =
-        staging.orbit * 0.6 + stance.turn + Math.sin(progress * Math.PI * 2) * 0.08
+      const progress = framed ? 0 : progressRef.current
+      const sway = Math.sin(t * 0.42) * 0.05
+      const targetRotation = framed
+        ? sway + talk.current * 0.03
+        : staging.orbit * 0.6 + stance.turn + Math.sin(progress * Math.PI * 2) * 0.08 + sway
       groupRef.current.rotation.y +=
         (targetRotation - groupRef.current.rotation.y) * Math.min(1, delta * 2.2)
 
@@ -233,12 +252,24 @@ function CameraRig({
 }: {
   progressRef: { current: number }
   emphasis: Emphasis
-  layout: 'backdrop' | 'rail'
+  layout: 'backdrop' | 'rail' | 'dock'
 }) {
   const { camera, size } = useThree()
   const target = useMemo(() => new THREE.Vector3(ACTOR_X, 0.15, 0), [])
 
   useFrame((state, delta) => {
+    if (layout === 'dock') {
+      const lerp = Math.min(1, delta * 2.4)
+      const lookY = 0.72 + Math.sin(state.clock.elapsedTime * 0.6) * 0.02
+      camera.position.x += (ACTOR_X - camera.position.x) * lerp
+      camera.position.y += (1.05 - camera.position.y) * lerp
+      camera.position.z += (5.15 - camera.position.z) * lerp
+      target.x += (ACTOR_X - target.x) * lerp
+      target.y += (lookY - target.y) * lerp
+      camera.lookAt(target)
+      return
+    }
+
     if (layout === 'rail') {
       const lerp = Math.min(1, delta * 2.2)
       const lookY = 0.08 + Math.sin(state.clock.elapsedTime * 0.45) * 0.015
@@ -296,11 +327,17 @@ export function ActorScene({
   beatIndex,
   layout = 'backdrop',
   playing = true,
+  talkRef,
 }: StageInput) {
   return (
     <Canvas
-      camera={{ position: [ACTOR_X, 0.38, layout === 'rail' ? 8.35 : 7.2], fov: 32, near: 0.1, far: 60 }}
-      dpr={[1, 1.5]}
+      camera={{
+        position: [ACTOR_X, layout === 'dock' ? 1.05 : 0.38, layout === 'dock' ? 5.15 : layout === 'rail' ? 8.35 : 7.2],
+        fov: 32,
+        near: 0.1,
+        far: 60,
+      }}
+      dpr={layout === 'dock' ? [1, 1.25] : [1, 1.5]}
       frameloop={playing ? 'always' : 'never'}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       style={{ width: '100%', height: '100%' }}
@@ -315,6 +352,7 @@ export function ActorScene({
         beatKey={beatKey}
         beatIndex={beatIndex}
         layout={layout}
+        talkRef={talkRef}
       />
     </Canvas>
   )
