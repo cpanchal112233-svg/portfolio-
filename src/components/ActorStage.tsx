@@ -1,12 +1,12 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { Emphasis } from '../data/narrative'
 import { ErrorBoundary } from './ErrorBoundary'
 
 const ActorScene = lazy(() =>
-  import('../three/ActorScene').then((module) => ({ default: module.ActorScene }))
+  import('../three/ActorScene').then((module) => ({ default: module.ActorScene })),
 )
 
-const FALLBACK_POSES: Record<Emphasis, string> = {
+const POSES: Record<Emphasis, string> = {
   welcome: '/actor/about.webp',
   point: '/actor/projects.webp',
   present: '/actor/skills.webp',
@@ -17,78 +17,72 @@ const FALLBACK_POSES: Record<Emphasis, string> = {
 function hasWebGL() {
   try {
     const canvas = document.createElement('canvas')
-    return Boolean(
-      canvas.getContext('webgl2') ||
-        canvas.getContext('webgl') ||
-        canvas.getContext('experimental-webgl')
-    )
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
   } catch {
     return false
   }
 }
 
-function StaticActor({ emphasis, variant }: { emphasis: Emphasis; variant: 'background' | 'panel' }) {
+function Still({ emphasis }: { emphasis: Emphasis }) {
   return (
-    <div className={variant === 'background' ? 'actor-static actor-static-bg' : 'actor-static'}>
-      <img alt="Chintan Panchal presenting" src={FALLBACK_POSES[emphasis]} />
-    </div>
+    <img
+      className="guide-still"
+      alt=""
+      src={POSES[emphasis]}
+      width={760}
+      height={1140}
+      decoding="async"
+    />
   )
 }
 
 type ActorStageProps = {
-  progressRef: { current: number }
   emphasis: Emphasis
   beatKey: string
-  beatIndex: number
-  variant?: 'background' | 'panel'
+  playing: boolean
 }
 
-export function ActorStage({
-  progressRef,
-  emphasis,
-  beatKey,
-  beatIndex,
-  variant = 'panel',
-}: ActorStageProps) {
-  const [enabled, setEnabled] = useState(false)
+type StageMode = 'pending' | 'off' | 'still' | 'live'
 
-  const reducedMotion = useMemo(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    []
-  )
+export function ActorStage({ emphasis, beatKey, playing }: ActorStageProps) {
+  const progressRef = useRef(0)
+  const [mode, setMode] = useState<StageMode>('pending')
 
   useEffect(() => {
-    if (reducedMotion) return
-    if (!hasWebGL()) return
-    const id = window.requestAnimationFrame(() => setEnabled(true))
-    return () => window.cancelAnimationFrame(id)
-  }, [reducedMotion])
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const wide = window.matchMedia('(min-width: 1100px)')
 
-  const canvasClass =
-    variant === 'background' ? 'actor-canvas actor-canvas-bg' : 'actor-canvas'
+    const update = () => {
+      if (!wide.matches) {
+        setMode('off')
+        return
+      }
+      setMode(!motion.matches && hasWebGL() ? 'live' : 'still')
+    }
 
-  if (!enabled) {
-    return (
-      <div className={canvasClass}>
-        <StaticActor emphasis={emphasis} variant={variant} />
-      </div>
-    )
-  }
+    update()
+    motion.addEventListener('change', update)
+    wide.addEventListener('change', update)
+    return () => {
+      motion.removeEventListener('change', update)
+      wide.removeEventListener('change', update)
+    }
+  }, [])
+
+  if (mode === 'off') return null
+  if (mode !== 'live') return <Still emphasis={emphasis} />
 
   return (
-    <div className={canvasClass}>
-      <ErrorBoundary
-        fallback={<StaticActor emphasis={emphasis} variant={variant} />}
-        onError={() => setEnabled(false)}
-      >
-        <Suspense fallback={<StaticActor emphasis={emphasis} variant={variant} />}>
+    <div className="actor-canvas">
+      <ErrorBoundary fallback={<Still emphasis={emphasis} />} onError={() => setMode('still')}>
+        <Suspense fallback={<Still emphasis={emphasis} />}>
           <ActorScene
             progressRef={progressRef}
             emphasis={emphasis}
             beatKey={beatKey}
-            beatIndex={beatIndex}
+            beatIndex={0}
+            layout="rail"
+            playing={playing}
           />
         </Suspense>
       </ErrorBoundary>
