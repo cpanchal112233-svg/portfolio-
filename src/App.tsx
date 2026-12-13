@@ -175,7 +175,6 @@ function App() {
               width={760}
               height={1140}
               decoding="async"
-              fetchPriority="high"
             />
             <p className="lede">
               I build reliable full-stack and mobile products end to end — from auth and data models

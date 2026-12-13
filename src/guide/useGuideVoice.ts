@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { sectionIds, type SectionId } from '../data/narrative'
+import {
+  bandsFromFrequency,
+  energyFromWave,
+  placementAt,
+  resolveViseme,
+  REST_LIP,
+  type BandEnergy,
+  type LipSample,
+} from '../avatar/visemes'
 import captions from './captions.json'
 
 export type VoiceMode = 'blocked' | 'muted' | 'live'
@@ -56,6 +65,10 @@ function wordIndexAt(words: GuideWord[], time: number) {
   return index
 }
 
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value))
+}
+
 export function useGuideVoice(sectionId: SectionId) {
   const [mode, setMode] = useState<VoiceMode>('blocked')
   const [touring, setTouring] = useState(false)
@@ -67,11 +80,15 @@ export function useGuideVoice(sectionId: SectionId) {
   const sectionRef = useRef(sectionId)
   const tourRef = useRef(false)
   const tokenRef = useRef(0)
-  const talkRef = useRef(0)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const analyserRef = useRef<AnalyserNode | null>(null)
   const contextRef = useRef<AudioContext | null>(null)
   const waveRef = useRef<Uint8Array<ArrayBuffer> | null>(null)
+  const freqRef = useRef<Uint8Array<ArrayBuffer> | null>(null)
+  const peakRef = useRef(0.05)
+  const emphasisRef = useRef(0)
+  const lipRef = useRef<LipSample>({ ...REST_LIP })
+  const synthWord = useRef({ text: '', at: 0 })
   const booted = useRef(false)
 
   sectionRef.current = sectionId
@@ -79,6 +96,24 @@ export function useGuideVoice(sectionId: SectionId) {
   const setVoiceMode = useCallback((next: VoiceMode) => {
     modeRef.current = next
     setMode(next)
+  }, [])
+
+  const restLip = useCallback(() => {
+    emphasisRef.current = 0
+    peakRef.current = 0.05
+    lipRef.current = { ...REST_LIP }
+  }, [])
+
+  const publishLip = useCallback((viseme: LipSample['viseme'], jaw: number, energy: number, speakingNow: boolean) => {
+    const spike = speakingNow && energy > 0.62 ? 1 : 0
+    emphasisRef.current = Math.max(spike, emphasisRef.current * (speakingNow ? 0.94 : 0.86))
+    lipRef.current = {
+      viseme,
+      jaw,
+      energy,
+      emphasis: speakingNow ? emphasisRef.current : 0,
+      speaking: speakingNow,
+    }
   }, [])
 
   const ensureAudio = useCallback(() => {
@@ -99,38 +134,57 @@ export function useGuideVoice(sectionId: SectionId) {
     await context.resume()
     const source = context.createMediaElementSource(audio)
     const analyser = context.createAnalyser()
-    analyser.fftSize = 1024
-    analyser.smoothingTimeConstant = 0.72
+    analyser.fftSize = 2048
+    analyser.smoothingTimeConstant = 0.35
     source.connect(analyser)
     analyser.connect(context.destination)
     contextRef.current = context
     analyserRef.current = analyser
     waveRef.current = new Uint8Array(new ArrayBuffer(analyser.fftSize))
+    freqRef.current = new Uint8Array(new ArrayBuffer(analyser.frequencyBinCount))
   }, [])
 
-  const sampleTalk = useCallback((audio: HTMLAudioElement) => {
-    const analyser = analyserRef.current
-    const wave = waveRef.current
-    if (analyser && wave && !audio.paused) {
-      analyser.getByteTimeDomainData(wave)
-      let sum = 0
-      const step = 8
-      let count = 0
-      for (let i = 0; i < wave.length; i += step) {
-        const sample = (wave[i] - 128) / 128
-        sum += sample * sample
-        count += 1
+  const readClip = useCallback(
+    (audio: HTMLAudioElement, track: GuideTrack) => {
+      const playing = !audio.paused && !audio.ended
+      let energy = 0
+      let bands: BandEnergy | undefined
+      const analyser = analyserRef.current
+      const wave = waveRef.current
+      const freq = freqRef.current
+
+      if (playing && analyser && wave && freq) {
+        analyser.getByteTimeDomainData(wave)
+        analyser.getByteFrequencyData(freq)
+        const raw = energyFromWave(wave)
+        if (raw < 0.011 && audio.currentTime > 0.12) {
+          const placed = placementAt(track.words, audio.currentTime)
+          energy = placed ? 0.08 + 0.8 * Math.sin(placed.progress * Math.PI) : 0
+        } else {
+          peakRef.current = Math.max(raw, peakRef.current * 0.997)
+          energy = clamp((raw - 0.01) / Math.max(0.045, peakRef.current * 0.78), 0, 1)
+          const rate = contextRef.current?.sampleRate ?? 48000
+          bands = bandsFromFrequency(freq, rate, analyser.fftSize)
+        }
+      } else if (playing) {
+        const placed = placementAt(track.words, audio.currentTime)
+        energy = placed ? 0.08 + 0.8 * Math.sin(placed.progress * Math.PI) : 0.04
+      } else {
+        energy = lipRef.current.energy * 0.8
       }
-      const rms = Math.sqrt(sum / Math.max(1, count))
-      talkRef.current = Math.min(1, rms * 5.5)
-      return
-    }
-    if (!audio.paused) {
-      talkRef.current = 0.28 + 0.5 * Math.abs(Math.sin(performance.now() / 85))
-      return
-    }
-    talkRef.current *= 0.82
-  }, [])
+
+      const placed = playing ? placementAt(track.words, audio.currentTime) : null
+      const frame = resolveViseme({
+        word: placed?.text ?? '',
+        progress: placed?.progress ?? 0,
+        energy,
+        bands,
+        inGap: !placed,
+      })
+      publishLip(frame.viseme, frame.jaw, energy, playing)
+    },
+    [publishLip],
+  )
 
   const speak = useCallback(
     async (id: SectionId) => {
@@ -142,6 +196,7 @@ export function useGuideVoice(sectionId: SectionId) {
       setTrackId(id)
       setWordIndex(0)
       setSpeaking(true)
+      peakRef.current = 0.05
 
       const alive = () => token === tokenRef.current
 
@@ -154,14 +209,18 @@ export function useGuideVoice(sectionId: SectionId) {
         const finish = () => {
           if (!alive()) return
           stopLoop()
-          talkRef.current = 0
+          restLip()
           setSpeaking(false)
           resolve()
         }
         const follow = () => {
           if (!alive()) return
-          if (!audio.paused) setWordIndex(wordIndexAt(track.words, audio.currentTime))
-          sampleTalk(audio)
+          if (!contextRef.current) void attachGraph(audio).catch(() => undefined)
+          if (!audio.paused) {
+            const next = wordIndexAt(track.words, audio.currentTime)
+            setWordIndex((current) => (current === next ? current : next))
+          }
+          readClip(audio, track)
           frame = requestAnimationFrame(follow)
         }
 
@@ -178,19 +237,31 @@ export function useGuideVoice(sectionId: SectionId) {
             voices.find((item) => item.lang === 'en-GB') ??
             voices.find((item) => item.lang.startsWith('en'))
           if (voice) utterance.voice = voice
+          synthWord.current = { text: track.words[0]?.text ?? '', at: performance.now() }
           utterance.onboundary = (event) => {
             if (!alive() || event.name !== 'word') return
             const spoken = track.text.slice(0, event.charIndex).trim()
             const count = spoken.length === 0 ? 0 : spoken.split(/\s+/).length
-            setWordIndex(Math.min(track.words.length - 1, count))
-            talkRef.current = 0.75
+            const index = Math.min(track.words.length - 1, count)
+            setWordIndex(index)
+            synthWord.current = { text: track.words[index]?.text ?? '', at: performance.now() }
           }
           utterance.onend = finish
           utterance.onerror = finish
           window.speechSynthesis.speak(utterance)
           frame = requestAnimationFrame(function cadence() {
             if (!alive()) return
-            talkRef.current = 0.3 + 0.5 * Math.abs(Math.sin(performance.now() / 80))
+            const elapsed = (performance.now() - synthWord.current.at) / 1000
+            const progress = clamp(elapsed / 0.34, 0, 1)
+            const pulse = Math.sin(progress * Math.PI)
+            const energy = 0.05 + 0.88 * Math.max(0, pulse)
+            const shaped = resolveViseme({
+              word: synthWord.current.text,
+              progress,
+              energy,
+              inGap: synthWord.current.text.length === 0,
+            })
+            publishLip(shaped.viseme, shaped.jaw, energy, true)
             frame = requestAnimationFrame(cadence)
           })
         }
@@ -215,6 +286,7 @@ export function useGuideVoice(sectionId: SectionId) {
             if (!alive()) return
             if (modeRef.current === 'blocked') {
               stopLoop()
+              restLip()
               setSpeaking(false)
               setWordIndex(-1)
               resolve()
@@ -225,7 +297,7 @@ export function useGuideVoice(sectionId: SectionId) {
         )
       })
     },
-    [ensureAudio, sampleTalk, setVoiceMode],
+    [attachGraph, ensureAudio, publishLip, readClip, restLip, setVoiceMode],
   )
 
   const unlock = useCallback(async () => {
@@ -293,14 +365,14 @@ export function useGuideVoice(sectionId: SectionId) {
       tokenRef.current += 1
       audioRef.current?.pause()
       window.speechSynthesis?.cancel()
-      talkRef.current = 0
+      restLip()
       setSpeaking(false)
       setVoiceMode('muted')
       return
     }
     await unlock()
     await speak(sectionRef.current)
-  }, [hear, setVoiceMode, speak, unlock])
+  }, [hear, restLip, setVoiceMode, speak, unlock])
 
   const replay = useCallback(async () => {
     await unlock()
@@ -314,7 +386,7 @@ export function useGuideVoice(sectionId: SectionId) {
       tokenRef.current += 1
       audioRef.current?.pause()
       window.speechSynthesis?.cancel()
-      talkRef.current = 0
+      restLip()
       setSpeaking(false)
       return
     }
@@ -330,7 +402,7 @@ export function useGuideVoice(sectionId: SectionId) {
     }
     tourRef.current = false
     setTouring(false)
-  }, [speak, unlock])
+  }, [restLip, speak, unlock])
 
   const track = tracks[trackId]
 
@@ -339,7 +411,7 @@ export function useGuideVoice(sectionId: SectionId) {
     touring,
     speaking,
     words: visibleWords(track, wordIndex),
-    talkRef,
+    lipRef,
     hear,
     toggleMute,
     replay,
