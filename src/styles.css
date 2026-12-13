@@ -763,8 +763,8 @@ main > section + section {
 }
 
 .guide-frame {
-  width: 108px;
-  height: 156px;
+  width: 132px;
+  height: 188px;
   flex: none;
   min-height: 0;
 }
@@ -778,26 +778,10 @@ main > section + section {
   background: rgba(255, 252, 246, 0.82);
 }
 
-.guide-still,
-.actor-canvas,
-.actor-canvas canvas {
+.cartoon-avatar {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.guide-still {
-  object-fit: contain;
-  object-position: center 18%;
-}
-
-.guide-still.is-speaking {
-  animation: guide-breathe 2.6s ease-in-out infinite;
-  transform-origin: center 30%;
-}
-
-.actor-canvas {
-  position: relative;
 }
 
 .guide-cue {
@@ -853,12 +837,6 @@ main > section + section {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
-}
-
-@keyframes guide-breathe {
-  50% {
-    transform: scale(1.02);
-  }
 }
 
 @keyframes guide-pulse {
@@ -960,8 +938,8 @@ main > section + section {
   }
 
   .guide-frame {
-    width: 92px;
-    height: 128px;
+    width: 136px;
+    height: 196px;
   }
 
   .guide-cue {
@@ -993,7 +971,7 @@ main > section + section {
 
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-columns: minmax(0, 1fr) 340px;
     column-gap: 3rem;
     align-items: start;
     padding-top: 0.25rem;
@@ -1010,17 +988,13 @@ main > section + section {
 
   .guide-frame {
     width: auto;
-    height: min(46vh, 420px);
-    max-height: calc(100vh - var(--nav-h) - 14rem);
-    min-height: 240px;
+    height: min(62vh, 540px);
+    max-height: calc(100vh - var(--nav-h) - 12.5rem);
+    min-height: 320px;
   }
 
   .guide-side {
     background: rgba(255, 252, 246, 0.86);
-  }
-
-  .guide-still {
-    object-position: center bottom;
   }
 
   .hero {
@@ -1109,7 +1083,6 @@ main > section + section {
   .btn,
   .nav-links a,
   .nav-cv,
-  .guide-still.is-speaking,
   .guide-cue.is-speaking::before {
     animation: none;
     transition: none;

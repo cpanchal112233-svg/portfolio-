@@ -19,7 +19,7 @@ After a Vercel deploy, set `profile.portfolioUrl` and replace `PORTFOLIO_LIVE_UR
 ## Stack
 
 - React · Vite · TypeScript
-- Three.js / React Three Fiber (desktop guide only)
+- Cartoon presenter drawn as an articulated figure, lip-synced to the guide voice
 
 ## Develop
 
