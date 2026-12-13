@@ -1,6 +1,6 @@
 import type { Emphasis } from '../data/narrative'
 import type { LipSample } from '../avatar/visemes'
-import { CartoonAvatar } from '../avatar/CartoonAvatar'
+import { PixarAvatar } from '../avatar/PixarAvatar'
 
 type ActorStageProps = {
   emphasis: Emphasis
@@ -9,12 +9,5 @@ type ActorStageProps = {
 }
 
 export function ActorStage({ emphasis, lipRef, compact }: ActorStageProps) {
-  return (
-    <CartoonAvatar
-      emphasis={emphasis}
-      lipRef={lipRef}
-      glance={compact ? 'up' : 'left'}
-      compact={compact}
-    />
-  )
+  return <PixarAvatar emphasis={emphasis} lipRef={lipRef} compact={compact} />
 }
