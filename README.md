@@ -4,13 +4,13 @@ Interactive CV / portfolio tour for job applications and builder partnerships (U
 
 ## Single source of truth
 
-Edit **`src/data/siteContent.ts`** for profile, links, projects, skills, and experience.
+Edit **`src/data/narrative.ts`** for profile, links, projects, skills, and experience.
 
 Keep these in sync when you change facts:
 
 | File | Purpose |
 |------|---------|
-| `src/data/siteContent.ts` | Live site content |
+| `src/data/narrative.ts` | Live site content |
 | `../Chintan-Panchal-Resume/Chintan-Panchal-Resume.md` | CV (edit first) |
 | `../Chintan-Panchal-Resume/Chintan-Panchal-Resume.html` | Print / PDF CV |
 
@@ -19,7 +19,7 @@ After a Vercel deploy, set `profile.portfolioUrl` and replace `PORTFOLIO_LIVE_UR
 ## Stack
 
 - React · Vite · TypeScript
-- Framer Motion · Three.js / React Three Fiber
+- Three.js / React Three Fiber (desktop guide only)
 
 ## Develop
 

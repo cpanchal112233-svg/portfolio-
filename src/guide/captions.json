@@ -1,0 +1,1297 @@
+{
+  "about": {
+    "text": "Hello, I'm Chintan. I build full-stack and mobile products, from the data model through to a live deploy. I'm based in London. I have a master's in computer science from the University of East London, and I'm an AWS Certified Cloud Practitioner. I'll walk you through the work.",
+    "words": [
+      {
+        "text": "Hello",
+        "start": 0.1,
+        "end": 0.582
+      },
+      {
+        "text": "I'm",
+        "start": 0.803,
+        "end": 0.998
+      },
+      {
+        "text": "Chintan",
+        "start": 1.011,
+        "end": 1.571
+      },
+      {
+        "text": "I",
+        "start": 2.472,
+        "end": 2.615
+      },
+      {
+        "text": "build",
+        "start": 2.628,
+        "end": 2.98
+      },
+      {
+        "text": "full-stack",
+        "start": 2.993,
+        "end": 3.592
+      },
+      {
+        "text": "and",
+        "start": 3.605,
+        "end": 3.709
+      },
+      {
+        "text": "mobile",
+        "start": 3.722,
+        "end": 4.204
+      },
+      {
+        "text": "products",
+        "start": 4.217,
+        "end": 4.764
+      },
+      {
+        "text": "from",
+        "start": 4.972,
+        "end": 5.115
+      },
+      {
+        "text": "the",
+        "start": 5.128,
+        "end": 5.219
+      },
+      {
+        "text": "data",
+        "start": 5.232,
+        "end": 5.545
+      },
+      {
+        "text": "model",
+        "start": 5.558,
+        "end": 5.87
+      },
+      {
+        "text": "through",
+        "start": 5.883,
+        "end": 6.17
+      },
+      {
+        "text": "to",
+        "start": 6.183,
+        "end": 6.313
+      },
+      {
+        "text": "a",
+        "start": 6.326,
+        "end": 6.378
+      },
+      {
+        "text": "live",
+        "start": 6.391,
+        "end": 6.704
+      },
+      {
+        "text": "deploy",
+        "start": 6.717,
+        "end": 7.251
+      },
+      {
+        "text": "I'm",
+        "start": 8.149,
+        "end": 8.37
+      },
+      {
+        "text": "based",
+        "start": 8.383,
+        "end": 8.696
+      },
+      {
+        "text": "in",
+        "start": 8.709,
+        "end": 8.813
+      },
+      {
+        "text": "London",
+        "start": 8.826,
+        "end": 9.321
+      },
+      {
+        "text": "I",
+        "start": 10.219,
+        "end": 10.376
+      },
+      {
+        "text": "have",
+        "start": 10.389,
+        "end": 10.571
+      },
+      {
+        "text": "a",
+        "start": 10.584,
+        "end": 10.623
+      },
+      {
+        "text": "master's",
+        "start": 10.636,
+        "end": 11.118
+      },
+      {
+        "text": "in",
+        "start": 11.131,
+        "end": 11.235
+      },
+      {
+        "text": "computer",
+        "start": 11.248,
+        "end": 11.704
+      },
+      {
+        "text": "science",
+        "start": 11.717,
+        "end": 12.133
+      },
+      {
+        "text": "from",
+        "start": 12.146,
+        "end": 12.29
+      },
+      {
+        "text": "the",
+        "start": 12.303,
+        "end": 12.368
+      },
+      {
+        "text": "University",
+        "start": 12.381,
+        "end": 13.123
+      },
+      {
+        "text": "of",
+        "start": 13.136,
+        "end": 13.227
+      },
+      {
+        "text": "East",
+        "start": 13.24,
+        "end": 13.488
+      },
+      {
+        "text": "London",
+        "start": 13.501,
+        "end": 13.943
+      },
+      {
+        "text": "and",
+        "start": 14.165,
+        "end": 14.282
+      },
+      {
+        "text": "I'm",
+        "start": 14.295,
+        "end": 14.425
+      },
+      {
+        "text": "an",
+        "start": 14.438,
+        "end": 14.568
+      },
+      {
+        "text": "AWS",
+        "start": 14.581,
+        "end": 15.31
+      },
+      {
+        "text": "Certified",
+        "start": 15.323,
+        "end": 15.948
+      },
+      {
+        "text": "Cloud",
+        "start": 15.961,
+        "end": 16.326
+      },
+      {
+        "text": "Practitioner",
+        "start": 16.339,
+        "end": 17.029
+      },
+      {
+        "text": "I'll",
+        "start": 17.928,
+        "end": 18.136
+      },
+      {
+        "text": "walk",
+        "start": 18.149,
+        "end": 18.383
+      },
+      {
+        "text": "you",
+        "start": 18.396,
+        "end": 18.514
+      },
+      {
+        "text": "through",
+        "start": 18.527,
+        "end": 18.787
+      },
+      {
+        "text": "the",
+        "start": 18.8,
+        "end": 18.891
+      },
+      {
+        "text": "work",
+        "start": 18.904,
+        "end": 19.399
+      }
+    ]
+  },
+  "projects": {
+    "text": "These are the products I've shipped. TARU is my health companion, built with Flutter and Firebase. ServeNow runs field-service booking, dispatch, and invoicing. SmartClinic handles clinic booking, portals, and queues. StudioFlow is a client portal, with Next.js, NestJS, and Supabase. RetailOS covers commerce and loyalty. And Uncode World is my studio.",
+    "words": [
+      {
+        "text": "These",
+        "start": 0.1,
+        "end": 0.491
+      },
+      {
+        "text": "are",
+        "start": 0.504,
+        "end": 0.556
+      },
+      {
+        "text": "the",
+        "start": 0.569,
+        "end": 0.686
+      },
+      {
+        "text": "products",
+        "start": 0.699,
+        "end": 1.168
+      },
+      {
+        "text": "I've",
+        "start": 1.181,
+        "end": 1.402
+      },
+      {
+        "text": "shipped",
+        "start": 1.415,
+        "end": 1.884
+      },
+      {
+        "text": "TARU",
+        "start": 2.784,
+        "end": 3.253
+      },
+      {
+        "text": "is",
+        "start": 3.266,
+        "end": 3.422
+      },
+      {
+        "text": "my",
+        "start": 3.435,
+        "end": 3.605
+      },
+      {
+        "text": "health",
+        "start": 3.618,
+        "end": 3.917
+      },
+      {
+        "text": "companion",
+        "start": 3.93,
+        "end": 4.516
+      },
+      {
+        "text": "built",
+        "start": 4.685,
+        "end": 4.946
+      },
+      {
+        "text": "with",
+        "start": 4.959,
+        "end": 5.102
+      },
+      {
+        "text": "Flutter",
+        "start": 5.115,
+        "end": 5.506
+      },
+      {
+        "text": "and",
+        "start": 5.519,
+        "end": 5.727
+      },
+      {
+        "text": "Firebase",
+        "start": 5.74,
+        "end": 6.521
+      },
+      {
+        "text": "ServeNow",
+        "start": 7.42,
+        "end": 8.058
+      },
+      {
+        "text": "runs",
+        "start": 8.071,
+        "end": 8.422
+      },
+      {
+        "text": "field-service",
+        "start": 8.435,
+        "end": 9.126
+      },
+      {
+        "text": "booking",
+        "start": 9.139,
+        "end": 9.542
+      },
+      {
+        "text": "dispatch",
+        "start": 9.711,
+        "end": 10.297
+      },
+      {
+        "text": "and",
+        "start": 10.558,
+        "end": 10.662
+      },
+      {
+        "text": "invoicing",
+        "start": 10.675,
+        "end": 11.404
+      },
+      {
+        "text": "SmartClinic",
+        "start": 12.303,
+        "end": 13.11
+      },
+      {
+        "text": "handles",
+        "start": 13.123,
+        "end": 13.605
+      },
+      {
+        "text": "clinic",
+        "start": 13.618,
+        "end": 14.021
+      },
+      {
+        "text": "booking",
+        "start": 14.034,
+        "end": 14.412
+      },
+      {
+        "text": "portals",
+        "start": 14.646,
+        "end": 15.258
+      },
+      {
+        "text": "and",
+        "start": 15.402,
+        "end": 15.545
+      },
+      {
+        "text": "queues",
+        "start": 15.558,
+        "end": 16.157
+      },
+      {
+        "text": "StudioFlow",
+        "start": 17.055,
+        "end": 17.941
+      },
+      {
+        "text": "is",
+        "start": 17.954,
+        "end": 18.071
+      },
+      {
+        "text": "a",
+        "start": 18.084,
+        "end": 18.136
+      },
+      {
+        "text": "client",
+        "start": 18.149,
+        "end": 18.592
+      },
+      {
+        "text": "portal",
+        "start": 18.605,
+        "end": 19.034
+      },
+      {
+        "text": "with",
+        "start": 19.256,
+        "end": 19.386
+      },
+      {
+        "text": "Next",
+        "start": 19.399,
+        "end": 19.698
+      },
+      {
+        "text": ".",
+        "start": 19.711,
+        "end": 19.933
+      },
+      {
+        "text": "js",
+        "start": 19.946,
+        "end": 20.493
+      },
+      {
+        "text": "NestJS",
+        "start": 20.623,
+        "end": 21.469
+      },
+      {
+        "text": "and",
+        "start": 21.586,
+        "end": 21.704
+      },
+      {
+        "text": "Supabase",
+        "start": 21.717,
+        "end": 22.511
+      },
+      {
+        "text": "RetailOS",
+        "start": 23.409,
+        "end": 24.243
+      },
+      {
+        "text": "covers",
+        "start": 24.256,
+        "end": 24.581
+      },
+      {
+        "text": "commerce",
+        "start": 24.594,
+        "end": 25.011
+      },
+      {
+        "text": "and",
+        "start": 25.024,
+        "end": 25.18
+      },
+      {
+        "text": "loyalty",
+        "start": 25.193,
+        "end": 25.753
+      },
+      {
+        "text": "And",
+        "start": 26.652,
+        "end": 26.86
+      },
+      {
+        "text": "Uncode",
+        "start": 26.873,
+        "end": 27.316
+      },
+      {
+        "text": "World",
+        "start": 27.329,
+        "end": 27.654
+      },
+      {
+        "text": "is",
+        "start": 27.667,
+        "end": 27.823
+      },
+      {
+        "text": "my",
+        "start": 27.836,
+        "end": 28.058
+      },
+      {
+        "text": "studio",
+        "start": 28.071,
+        "end": 28.709
+      }
+    ]
+  },
+  "skills": {
+    "text": "This is the toolkit I ship with. React, Next.js, and TypeScript on the front end. Flutter and Firebase for mobile. Node, Prisma, PostgreSQL, and Laravel on the server. AWS and Vercel to put it live. I design the interface, as well as the code.",
+    "words": [
+      {
+        "text": "This",
+        "start": 0.1,
+        "end": 0.36
+      },
+      {
+        "text": "is",
+        "start": 0.373,
+        "end": 0.478
+      },
+      {
+        "text": "the",
+        "start": 0.491,
+        "end": 0.582
+      },
+      {
+        "text": "toolkit",
+        "start": 0.595,
+        "end": 1.024
+      },
+      {
+        "text": "I",
+        "start": 1.038,
+        "end": 1.142
+      },
+      {
+        "text": "ship",
+        "start": 1.155,
+        "end": 1.428
+      },
+      {
+        "text": "with",
+        "start": 1.441,
+        "end": 1.754
+      },
+      {
+        "text": "React",
+        "start": 2.654,
+        "end": 3.266
+      },
+      {
+        "text": "Next",
+        "start": 3.461,
+        "end": 3.774
+      },
+      {
+        "text": ".",
+        "start": 3.787,
+        "end": 4.034
+      },
+      {
+        "text": "js",
+        "start": 4.047,
+        "end": 4.581
+      },
+      {
+        "text": "and",
+        "start": 4.803,
+        "end": 4.907
+      },
+      {
+        "text": "TypeScript",
+        "start": 4.92,
+        "end": 5.545
+      },
+      {
+        "text": "on",
+        "start": 5.558,
+        "end": 5.649
+      },
+      {
+        "text": "the",
+        "start": 5.662,
+        "end": 5.727
+      },
+      {
+        "text": "front",
+        "start": 5.74,
+        "end": 6.079
+      },
+      {
+        "text": "end",
+        "start": 6.092,
+        "end": 6.508
+      },
+      {
+        "text": "Flutter",
+        "start": 7.407,
+        "end": 7.849
+      },
+      {
+        "text": "and",
+        "start": 7.862,
+        "end": 8.071
+      },
+      {
+        "text": "Firebase",
+        "start": 8.084,
+        "end": 8.67
+      },
+      {
+        "text": "for",
+        "start": 8.683,
+        "end": 8.787
+      },
+      {
+        "text": "mobile",
+        "start": 8.8,
+        "end": 9.568
+      },
+      {
+        "text": "Node",
+        "start": 10.467,
+        "end": 10.974
+      },
+      {
+        "text": "Prisma",
+        "start": 11.157,
+        "end": 11.586
+      },
+      {
+        "text": "PostgreSQL",
+        "start": 11.834,
+        "end": 13.071
+      },
+      {
+        "text": "and",
+        "start": 13.292,
+        "end": 13.422
+      },
+      {
+        "text": "Laravel",
+        "start": 13.435,
+        "end": 13.93
+      },
+      {
+        "text": "on",
+        "start": 13.943,
+        "end": 14.034
+      },
+      {
+        "text": "the",
+        "start": 14.047,
+        "end": 14.126
+      },
+      {
+        "text": "server",
+        "start": 14.139,
+        "end": 14.685
+      },
+      {
+        "text": "AWS",
+        "start": 15.584,
+        "end": 16.456
+      },
+      {
+        "text": "and",
+        "start": 16.469,
+        "end": 16.613
+      },
+      {
+        "text": "Vercel",
+        "start": 16.626,
+        "end": 17.029
+      },
+      {
+        "text": "to",
+        "start": 17.042,
+        "end": 17.146
+      },
+      {
+        "text": "put",
+        "start": 17.159,
+        "end": 17.355
+      },
+      {
+        "text": "it",
+        "start": 17.368,
+        "end": 17.472
+      },
+      {
+        "text": "live",
+        "start": 17.485,
+        "end": 17.98
+      },
+      {
+        "text": "I",
+        "start": 18.878,
+        "end": 19.008
+      },
+      {
+        "text": "design",
+        "start": 19.021,
+        "end": 19.425
+      },
+      {
+        "text": "the",
+        "start": 19.438,
+        "end": 19.542
+      },
+      {
+        "text": "interface",
+        "start": 19.555,
+        "end": 20.167
+      },
+      {
+        "text": "as",
+        "start": 20.389,
+        "end": 20.519
+      },
+      {
+        "text": "well",
+        "start": 20.532,
+        "end": 20.766
+      },
+      {
+        "text": "as",
+        "start": 20.779,
+        "end": 20.857
+      },
+      {
+        "text": "the",
+        "start": 20.87,
+        "end": 20.961
+      },
+      {
+        "text": "code",
+        "start": 20.974,
+        "end": 21.508
+      }
+    ]
+  },
+  "experience": {
+    "text": "I'm a graphic designer at UK Digi Tech, working between marketing and engineering. Before that, I helped run The Study Room tuition centre, and as an intern I built an ERP-style system there with Laravel and MySQL. I studied at the University of East London, and I did my engineering degree in Ahmedabad.",
+    "words": [
+      {
+        "text": "I'm",
+        "start": 0.1,
+        "end": 0.308
+      },
+      {
+        "text": "a",
+        "start": 0.321,
+        "end": 0.373
+      },
+      {
+        "text": "graphic",
+        "start": 0.386,
+        "end": 0.751
+      },
+      {
+        "text": "designer",
+        "start": 0.764,
+        "end": 1.246
+      },
+      {
+        "text": "at",
+        "start": 1.259,
+        "end": 1.389
+      },
+      {
+        "text": "UK",
+        "start": 1.402,
+        "end": 1.793
+      },
+      {
+        "text": "Digi",
+        "start": 1.806,
+        "end": 2.092
+      },
+      {
+        "text": "Tech",
+        "start": 2.105,
+        "end": 2.418
+      },
+      {
+        "text": "working",
+        "start": 2.652,
+        "end": 3.017
+      },
+      {
+        "text": "between",
+        "start": 3.03,
+        "end": 3.407
+      },
+      {
+        "text": "marketing",
+        "start": 3.42,
+        "end": 3.941
+      },
+      {
+        "text": "and",
+        "start": 3.954,
+        "end": 4.045
+      },
+      {
+        "text": "engineering",
+        "start": 4.058,
+        "end": 4.801
+      },
+      {
+        "text": "Before",
+        "start": 5.701,
+        "end": 6.079
+      },
+      {
+        "text": "that",
+        "start": 6.092,
+        "end": 6.43
+      },
+      {
+        "text": "I",
+        "start": 6.652,
+        "end": 6.717
+      },
+      {
+        "text": "helped",
+        "start": 6.73,
+        "end": 7.055
+      },
+      {
+        "text": "run",
+        "start": 7.068,
+        "end": 7.264
+      },
+      {
+        "text": "The",
+        "start": 7.277,
+        "end": 7.355
+      },
+      {
+        "text": "Study",
+        "start": 7.368,
+        "end": 7.667
+      },
+      {
+        "text": "Room",
+        "start": 7.68,
+        "end": 7.993
+      },
+      {
+        "text": "tuition",
+        "start": 8.006,
+        "end": 8.448
+      },
+      {
+        "text": "centre",
+        "start": 8.461,
+        "end": 8.878
+      },
+      {
+        "text": "and",
+        "start": 9.139,
+        "end": 9.295
+      },
+      {
+        "text": "as",
+        "start": 9.308,
+        "end": 9.399
+      },
+      {
+        "text": "an",
+        "start": 9.412,
+        "end": 9.503
+      },
+      {
+        "text": "intern",
+        "start": 9.516,
+        "end": 9.933
+      },
+      {
+        "text": "I",
+        "start": 9.946,
+        "end": 10.037
+      },
+      {
+        "text": "built",
+        "start": 10.05,
+        "end": 10.376
+      },
+      {
+        "text": "an",
+        "start": 10.389,
+        "end": 10.532
+      },
+      {
+        "text": "ERP-style",
+        "start": 10.545,
+        "end": 11.469
+      },
+      {
+        "text": "system",
+        "start": 11.482,
+        "end": 11.886
+      },
+      {
+        "text": "there",
+        "start": 11.899,
+        "end": 12.042
+      },
+      {
+        "text": "with",
+        "start": 12.055,
+        "end": 12.237
+      },
+      {
+        "text": "Laravel",
+        "start": 12.251,
+        "end": 12.758
+      },
+      {
+        "text": "and",
+        "start": 12.771,
+        "end": 12.85
+      },
+      {
+        "text": "MySQL",
+        "start": 12.863,
+        "end": 13.917
+      },
+      {
+        "text": "I",
+        "start": 14.816,
+        "end": 14.985
+      },
+      {
+        "text": "studied",
+        "start": 14.998,
+        "end": 15.428
+      },
+      {
+        "text": "at",
+        "start": 15.441,
+        "end": 15.48
+      },
+      {
+        "text": "the",
+        "start": 15.493,
+        "end": 15.571
+      },
+      {
+        "text": "University",
+        "start": 15.584,
+        "end": 16.339
+      },
+      {
+        "text": "of",
+        "start": 16.352,
+        "end": 16.443
+      },
+      {
+        "text": "East",
+        "start": 16.456,
+        "end": 16.691
+      },
+      {
+        "text": "London",
+        "start": 16.704,
+        "end": 17.133
+      },
+      {
+        "text": "and",
+        "start": 17.342,
+        "end": 17.472
+      },
+      {
+        "text": "I",
+        "start": 17.485,
+        "end": 17.563
+      },
+      {
+        "text": "did",
+        "start": 17.576,
+        "end": 17.771
+      },
+      {
+        "text": "my",
+        "start": 17.784,
+        "end": 18.006
+      },
+      {
+        "text": "engineering",
+        "start": 18.019,
+        "end": 18.657
+      },
+      {
+        "text": "degree",
+        "start": 18.67,
+        "end": 19.086
+      },
+      {
+        "text": "in",
+        "start": 19.099,
+        "end": 19.217
+      },
+      {
+        "text": "Ahmedabad",
+        "start": 19.23,
+        "end": 20.037
+      }
+    ]
+  },
+  "resume": {
+    "text": "The CV has the same facts, ready to download. It's print-ready A4, and the links stay clickable. Take the PDF, or open the HTML version.",
+    "words": [
+      {
+        "text": "The",
+        "start": 0.1,
+        "end": 0.256
+      },
+      {
+        "text": "CV",
+        "start": 0.269,
+        "end": 0.686
+      },
+      {
+        "text": "has",
+        "start": 0.699,
+        "end": 0.868
+      },
+      {
+        "text": "the",
+        "start": 0.881,
+        "end": 0.972
+      },
+      {
+        "text": "same",
+        "start": 0.985,
+        "end": 1.272
+      },
+      {
+        "text": "facts",
+        "start": 1.285,
+        "end": 1.741
+      },
+      {
+        "text": "ready",
+        "start": 1.91,
+        "end": 2.144
+      },
+      {
+        "text": "to",
+        "start": 2.157,
+        "end": 2.261
+      },
+      {
+        "text": "download",
+        "start": 2.275,
+        "end": 3.082
+      },
+      {
+        "text": "It's",
+        "start": 3.982,
+        "end": 4.217
+      },
+      {
+        "text": "print-ready",
+        "start": 4.23,
+        "end": 4.816
+      },
+      {
+        "text": "A4",
+        "start": 4.829,
+        "end": 5.428
+      },
+      {
+        "text": "and",
+        "start": 5.688,
+        "end": 5.805
+      },
+      {
+        "text": "the",
+        "start": 5.818,
+        "end": 5.896
+      },
+      {
+        "text": "links",
+        "start": 5.909,
+        "end": 6.17
+      },
+      {
+        "text": "stay",
+        "start": 6.183,
+        "end": 6.404
+      },
+      {
+        "text": "clickable",
+        "start": 6.417,
+        "end": 7.003
+      },
+      {
+        "text": "Take",
+        "start": 7.902,
+        "end": 8.175
+      },
+      {
+        "text": "the",
+        "start": 8.188,
+        "end": 8.279
+      },
+      {
+        "text": "PDF",
+        "start": 8.292,
+        "end": 9.021
+      },
+      {
+        "text": "or",
+        "start": 9.217,
+        "end": 9.386
+      },
+      {
+        "text": "open",
+        "start": 9.399,
+        "end": 9.724
+      },
+      {
+        "text": "the",
+        "start": 9.738,
+        "end": 9.829
+      },
+      {
+        "text": "HTML",
+        "start": 9.842,
+        "end": 10.571
+      },
+      {
+        "text": "version",
+        "start": 10.584,
+        "end": 11.092
+      }
+    ]
+  },
+  "contact": {
+    "text": "If you'd like to work together, email is the fastest way to reach me. I'm on London time. You'll also find me on GitHub, LinkedIn, and Uncode World.",
+    "words": [
+      {
+        "text": "If",
+        "start": 0.1,
+        "end": 0.321
+      },
+      {
+        "text": "you'd",
+        "start": 0.334,
+        "end": 0.478
+      },
+      {
+        "text": "like",
+        "start": 0.491,
+        "end": 0.673
+      },
+      {
+        "text": "to",
+        "start": 0.686,
+        "end": 0.777
+      },
+      {
+        "text": "work",
+        "start": 0.79,
+        "end": 1.077
+      },
+      {
+        "text": "together",
+        "start": 1.09,
+        "end": 1.558
+      },
+      {
+        "text": "email",
+        "start": 1.702,
+        "end": 2.157
+      },
+      {
+        "text": "is",
+        "start": 2.17,
+        "end": 2.288
+      },
+      {
+        "text": "the",
+        "start": 2.301,
+        "end": 2.392
+      },
+      {
+        "text": "fastest",
+        "start": 2.405,
+        "end": 2.978
+      },
+      {
+        "text": "way",
+        "start": 2.991,
+        "end": 3.16
+      },
+      {
+        "text": "to",
+        "start": 3.173,
+        "end": 3.316
+      },
+      {
+        "text": "reach",
+        "start": 3.329,
+        "end": 3.616
+      },
+      {
+        "text": "me",
+        "start": 3.629,
+        "end": 3.889
+      },
+      {
+        "text": "I'm",
+        "start": 4.79,
+        "end": 5.024
+      },
+      {
+        "text": "on",
+        "start": 5.037,
+        "end": 5.193
+      },
+      {
+        "text": "London",
+        "start": 5.206,
+        "end": 5.571
+      },
+      {
+        "text": "time",
+        "start": 5.584,
+        "end": 6.105
+      },
+      {
+        "text": "You'll",
+        "start": 7.003,
+        "end": 7.277
+      },
+      {
+        "text": "also",
+        "start": 7.29,
+        "end": 7.615
+      },
+      {
+        "text": "find",
+        "start": 7.628,
+        "end": 7.967
+      },
+      {
+        "text": "me",
+        "start": 7.98,
+        "end": 8.097
+      },
+      {
+        "text": "on",
+        "start": 8.11,
+        "end": 8.253
+      },
+      {
+        "text": "GitHub",
+        "start": 8.266,
+        "end": 8.774
+      },
+      {
+        "text": "LinkedIn",
+        "start": 9.008,
+        "end": 9.516
+      },
+      {
+        "text": "and",
+        "start": 9.685,
+        "end": 9.816
+      },
+      {
+        "text": "Uncode",
+        "start": 9.829,
+        "end": 10.284
+      },
+      {
+        "text": "World",
+        "start": 10.297,
+        "end": 10.844
+      }
+    ]
+  }
+}
