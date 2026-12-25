@@ -3,6 +3,8 @@ import type { EyeAnchor, FacePose, MouthAnchor } from './poses'
 
 type Rgba = { r: number; g: number; b: number; a: number }
 
+const JAW_BOOST = 1.34
+
 function clamp01(value: number) {
   return Math.min(1, Math.max(0, value))
 }
@@ -34,17 +36,17 @@ function sample(data: Uint8ClampedArray, width: number, height: number, x: numbe
   const c10 = read(data, width, x1, y0)
   const c01 = read(data, width, x0, y1)
   const c11 = read(data, width, x1, y1)
-  const mix = (a: number, b: number, t: number) => a + (b - a) * t
+  const mixChannel = (a: number, b: number, t: number) => a + (b - a) * t
   return {
-    r: mix(mix(c00.r, c10.r, fx), mix(c01.r, c11.r, fx), fy),
-    g: mix(mix(c00.g, c10.g, fx), mix(c01.g, c11.g, fx), fy),
-    b: mix(mix(c00.b, c10.b, fx), mix(c01.b, c11.b, fx), fy),
-    a: mix(mix(c00.a, c10.a, fx), mix(c01.a, c11.a, fx), fy),
+    r: mixChannel(mixChannel(c00.r, c10.r, fx), mixChannel(c01.r, c11.r, fx), fy),
+    g: mixChannel(mixChannel(c00.g, c10.g, fx), mixChannel(c01.g, c11.g, fx), fy),
+    b: mixChannel(mixChannel(c00.b, c10.b, fx), mixChannel(c01.b, c11.b, fx), fy),
+    a: mixChannel(mixChannel(c00.a, c10.a, fx), mixChannel(c01.a, c11.a, fx), fy),
   }
 }
 
 function isTooth(pixel: Rgba) {
-  return pixel.a > 200 && pixel.r > 186 && pixel.g > 158 && pixel.b > 132 && pixel.r - pixel.b < 96
+  return pixel.a > 200 && pixel.r > 168 && pixel.g > 142 && pixel.b > 118 && pixel.r - pixel.b < 110
 }
 
 function isLip(pixel: Rgba) {
@@ -52,7 +54,13 @@ function isLip(pixel: Rgba) {
 }
 
 function isSkin(pixel: Rgba) {
-  return pixel.a > 200 && pixel.r > 150 && pixel.g > 90 && pixel.b > 50
+  return pixel.a > 200 && pixel.r > 150 && pixel.g > 90 && pixel.b > 50 && !isTooth(pixel)
+}
+
+function isFrame(pixel: Rgba) {
+  const max = Math.max(pixel.r, pixel.g, pixel.b)
+  const min = Math.min(pixel.r, pixel.g, pixel.b)
+  return pixel.a > 180 && min > 168 && max - min < 48
 }
 
 function average(
@@ -112,6 +120,126 @@ function write(out: Uint8ClampedArray, width: number, x: number, y: number, pixe
   out[i + 2] = Math.max(0, Math.min(255, out[i + 2] * (1 - a) + pixel.b * a))
 }
 
+function lipColors(src: Uint8ClampedArray, width: number, height: number, mouth: MouthAnchor) {
+  const { cx, cy } = mouth
+  const lip = average(src, width, height, cx - 10, cy + 2, cx + 10, cy + 10, isLip, {
+    r: 176,
+    g: 104,
+    b: 78,
+    a: 255,
+  })
+  const skin = average(src, width, height, cx - 10, cy - 24, cx + 10, cy - 14, isSkin, lip)
+  const beard = average(
+    src,
+    width,
+    height,
+    cx - 12,
+    mouth.bottom - 1,
+    cx + 12,
+    mouth.bottom + 10,
+    (pixel) => pixel.a > 200 && pixel.r < 150 && !isTooth(pixel),
+    mix(skin, { r: 42, g: 28, b: 22, a: 255 }, 0.55),
+  )
+  return { lip, skin, beard }
+}
+
+function seamAt(mouth: MouthAnchor, x: number) {
+  const ax = Math.abs(x - mouth.cx) / Math.max(8, mouth.rx)
+  return mouth.cy + mouth.tilt * (x - mouth.cx) - mouth.corner * Math.min(1, ax) ** 1.6
+}
+
+function visemeMetrics(mouth: MouthAnchor, shape: MouthShape) {
+  const { rx, maxOpen, bottom, cy } = mouth
+  const chinRoom = Math.max(4, bottom - cy - 0.6)
+  const openPx = Math.min(chinRoom, Math.max(0, shape.jaw) * maxOpen * JAW_BOOST)
+  const round = shape.round
+  const oo = round > 0.55
+  const wide = shape.width > 1.22 && !oo
+  const labial = shape.teeth > 0.82 && shape.jaw < 0.36 && !oo
+  const closed = shape.jaw < 0.16 && shape.round < 0.38
+  let hw = rx * 1.04
+  if (wide) hw = rx * Math.min(1.32, 1.04 + 0.2 * shape.width)
+  if (oo) hw = rx * 0.5
+  if (labial) hw = rx * 1.14
+  if (closed) hw = rx * (1.06 + 0.08 * shape.smile)
+  return { openPx, oo, wide, labial, closed, hw, chinRoom }
+}
+
+/** Hide the baked-in toothy smile so each viseme can draw a distinct mouth. */
+function coverOriginalMouth(
+  src: Uint8ClampedArray,
+  dst: Uint8ClampedArray,
+  width: number,
+  height: number,
+  mouth: MouthAnchor,
+  lip: Rgba,
+  skin: Rgba,
+  beard: Rgba,
+) {
+  const { cx, rx, bottom } = mouth
+  const hw = rx * 1.36
+  const x0 = Math.max(1, Math.floor(cx - hw * 1.08))
+  const x1 = Math.min(width - 2, Math.ceil(cx + hw * 1.08))
+  const y0 = Math.max(1, Math.floor(mouth.cy - 14))
+  const y1 = Math.min(height - 2, Math.ceil(bottom + 2))
+  for (let y = y0; y <= y1; y += 1) {
+    for (let x = x0; x <= x1; x += 1) {
+      const ax = Math.abs(x - cx) / Math.max(8, hw)
+      if (ax > 1.02) continue
+      const seam = seamAt(mouth, x)
+      const arch = Math.sqrt(Math.max(0, 1 - Math.min(1, ax) ** 1.7))
+      const top = seam - (5.4 + 1.6 * arch)
+      const bot = Math.min(bottom + 0.8, seam + 7.2 + 6.4 * arch)
+      if (y < top || y > bot) continue
+      const orig = read(src, width, x, y)
+      if (orig.a < 40) continue
+      const above = sample(src, width, height, x, Math.max(1, top - 2.4))
+      const below = sample(src, width, height, x, Math.min(height - 1, bot + 2.2))
+      let fill: Rgba
+      if (y < seam - 1.2) fill = mix(above.a > 40 ? above : skin, skin, 0.18)
+      else if (y < seam + 2.2) fill = mix(lip, above.a > 40 ? above : skin, 0.12)
+      else fill = mix(beard, below.a > 40 ? below : beard, 0.5)
+      const side = smoothstep(1.02, 0.92, ax)
+      const vert = smoothstep(top, top + 1.1, y) * (1 - smoothstep(bot - 1.2, bot, y))
+      write(dst, width, x, y, fill, side * Math.max(vert, 0.97))
+    }
+  }
+}
+
+function paintClosedMouth(
+  dst: Uint8ClampedArray,
+  width: number,
+  height: number,
+  mouth: MouthAnchor,
+  shape: MouthShape,
+  lip: Rgba,
+) {
+  const { cx } = mouth
+  const { hw } = visemeMetrics(mouth, shape)
+  const seal = mix(lip, { r: 72, g: 30, b: 28, a: 255 }, 0.55)
+  const x0 = Math.max(1, Math.floor(cx - hw * 1.14))
+  const x1 = Math.min(width - 2, Math.ceil(cx + hw * 1.14))
+  const y0 = Math.max(1, Math.floor(mouth.cy - 9))
+  const y1 = Math.min(height - 2, Math.ceil(mouth.cy + 10))
+  for (let y = y0; y <= y1; y += 1) {
+    for (let x = x0; x <= x1; x += 1) {
+      const ax = Math.abs(x - cx) / Math.max(8, hw)
+      if (ax > 1.05) continue
+      const seam = seamAt(mouth, x)
+      const dy = y - seam
+      const side = smoothstep(1.05, 0.18, ax)
+      const taper = 1 - ax * ax * 0.55
+      if (Math.abs(dy) < 1.05 * taper) {
+        write(dst, width, x, y, scale(seal, 0.46), side)
+      } else if (dy >= 1.05 && dy < 4.4 * taper) {
+        write(dst, width, x, y, mix(lip, seal, 0.16), side * (1 - smoothstep(1.05, 4.4 * taper, dy)) * 0.92)
+      } else if (dy <= -1.05 && dy > -3.1 * taper) {
+        write(dst, width, x, y, mix(lip, seal, 0.1), side * (1 - smoothstep(1.05, 3.1 * taper, -dy)) * 0.74)
+      }
+    }
+  }
+}
+
 function paintOpenMouth(
   src: Uint8ClampedArray,
   dst: Uint8ClampedArray,
@@ -119,118 +247,100 @@ function paintOpenMouth(
   height: number,
   mouth: MouthAnchor,
   shape: MouthShape,
+  lip: Rgba,
+  skin: Rgba,
 ) {
-  const { cx, cy, rx, maxOpen, bottom, corner, tilt, teeth } = mouth
-  const openPx = shape.jaw * maxOpen
-  if (openPx < 1.1 && shape.round < 0.45) return
+  const { cx, rx, bottom, teeth } = mouth
+  const { openPx, oo, labial, hw } = visemeMetrics(mouth, shape)
+  if (openPx < 1.05 && shape.round < 0.42) return
 
-  const round = shape.round
-  const oo = round > 0.62
-  let hw = rx * 0.98
-  if (shape.width > 1.12 && !oo) hw = rx * Math.min(1.06, 0.9 + 0.14 * shape.width)
-  if (oo) hw = rx * 0.5
-
-  const lip = average(src, width, height, cx - 10, cy + 1, cx + 10, cy + 8, isLip, {
-    r: 176,
-    g: 104,
-    b: 78,
-    a: 255,
-  })
-  const skin = average(src, width, height, cx - 8, cy - 20, cx + 8, cy - 12, isSkin, lip)
   const tooth = teeth
-    ? average(src, width, height, cx - 12, cy - 9, cx + 12, cy - 1, isTooth, { r: 232, g: 214, b: 190, a: 255 })
+    ? average(src, width, height, cx - 12, mouth.cy - 8, cx + 12, mouth.cy + 3, isTooth, {
+        r: 236,
+        g: 220,
+        b: 196,
+        a: 255,
+      })
     : {
-        r: skin.r * 0.42 + 150,
-        g: skin.g * 0.38 + 120,
-        b: skin.b * 0.32 + 96,
+        r: skin.r * 0.38 + 158,
+        g: skin.g * 0.34 + 128,
+        b: skin.b * 0.28 + 102,
         a: 255,
       }
+  const deep = { r: 16, g: 4, b: 6, a: 255 }
+  const tongueCol = {
+    r: Math.min(210, lip.r * 0.62 + 58),
+    g: lip.g * 0.28 + 18,
+    b: lip.b * 0.26 + 16,
+    a: 255,
+  }
 
-  const x0 = Math.max(1, Math.floor(cx - rx * 1.45))
-  const x1 = Math.min(width - 2, Math.ceil(cx + rx * 1.45))
-  const y0 = Math.max(1, Math.floor(cy - 18))
-  const y1 = Math.min(height - 2, Math.floor(bottom))
+  const x0 = Math.max(1, Math.floor(cx - hw * 1.22))
+  const x1 = Math.min(width - 2, Math.ceil(cx + hw * 1.22))
+  const y0 = Math.max(1, Math.floor(mouth.cy - 12))
+  const y1 = Math.min(height - 2, Math.ceil(bottom + 1))
 
   for (let y = y0; y <= y1; y += 1) {
     for (let x = x0; x <= x1; x += 1) {
-      const ax = Math.abs(x - cx) / Math.max(8, hw)
-      const shapeX = ax < 1 ? Math.cos(Math.min(1, ax) * Math.PI * 0.5) ** (oo ? 0.4 : 0.85) : 0
-      let seam = cy + tilt * (x - cx) - corner * Math.min(1, ax) ** 1.6
-      if (oo) seam -= 3
-      const side = smoothstep(0.78, 0.22, ax)
-      const vert = smoothstep(bottom, seam + 3, y)
-      let shift = openPx * shapeX * vert
-      if (oo) shift = openPx * 0.95 * Math.exp(-(ax ** 2) * 2.4) * vert
-      if (y <= seam || shift < 1.6) {
-        // A rounded vowel replaces the smile, so the original teeth should not sit above the hole.
-        if (oo && y > seam - 11 && y <= seam && ax < 1.05 && isTooth(read(src, width, x, y))) {
-          const cover = sample(src, width, height, x + Math.sign(x - cx) * 2, y - 7)
-          const coverAlpha = smoothstep(1.05, 0.25, ax) * smoothstep(seam - 11, seam - 5, y)
-          write(dst, width, x, y, cover, coverAlpha * 0.92)
-        }
-        continue
-      }
-
-      const sy = y - shift
-      const gap = sy < seam - 0.35 && y < seam + openPx * Math.max(shapeX, oo ? 0.35 : 0)
+      const nx = (x - cx) / Math.max(6, hw)
+      if (Math.abs(nx) > 1.05) continue
+      const seam = seamAt(mouth, x)
+      const curve = Math.sqrt(Math.max(0, 1 - Math.min(1, Math.abs(nx)) ** (oo ? 1.35 : 2.05)))
+      const top = seam - (oo ? 2.1 : 0.2)
+      const span = Math.max(oo ? 5.2 : 1.6, openPx * (oo ? 1.05 : 1) * Math.max(curve, oo ? 0.42 : 0.1))
+      const bot = Math.min(bottom, top + span)
+      const side = smoothstep(1.05, 0.16, Math.abs(nx))
       const orig = read(dst, width, x, y)
       if (orig.a < 40) continue
 
-      if (!gap) {
-        const col = sample(src, width, height, x, sy)
-        const alpha = side * smoothstep(0.15, 0.85, shift / Math.max(1, openPx * 0.45)) * vert
-        write(dst, width, x, y, col, alpha)
+      if (y < top - 2.6 || y > bot + 3.1) continue
+
+      if (y < top) {
+        write(dst, width, x, y, mix(lip, scale(lip, 0.68), 0.32), side * 0.9)
         continue
       }
 
-      const span = Math.max(1, openPx * (oo ? 0.85 : Math.max(shapeX, 0.2)))
-      const t = clamp01((y - seam) / span)
-      const light = 0.86 + 0.22 * Math.max(0, (cx - x) / rx)
-      const dist = Math.hypot((x - cx) / Math.max(6, hw * 0.62), (t - 0.42) / 0.48)
-      const throat = smoothstep(1.05, 0.15, dist)
-      const deep = { r: 52, g: 18, b: 20, a: 255 }
-      const cheek = scale(lip, 0.62)
-      let col = scale(mix(deep, cheek, (1 - throat) * 0.72), light)
+      if (y > bot) {
+        const lipEdge = 1 - smoothstep(bot, bot + 3.1, y)
+        write(
+          dst,
+          width,
+          x,
+          y,
+          mix(lip, sample(src, width, height, x, Math.min(height - 1, y + 1)), 0.16),
+          side * lipEdge * 0.95,
+        )
+        continue
+      }
 
-      const teethH = !teeth && !oo && maxOpen >= 12 ? 0.32 * (0.45 + 0.55 * shape.teeth) : 0
-      const drawTeeth = teethH > 0.04 && t < teethH && shape.teeth > 0.25
-      if (drawTeeth) {
+      const t = (y - top) / Math.max(1.2, bot - top)
+      const light = 0.88 + 0.18 * Math.max(0, (cx - x) / rx)
+      const dist = Math.hypot(nx / 0.7, (t - 0.48) / 0.56)
+      const throat = smoothstep(1.18, 0.1, dist)
+      let col = scale(mix(deep, scale(lip, 0.38), (1 - throat) * 0.34), light)
+
+      const teethH = labial ? 0.82 : oo ? 0.08 : teeth || shape.teeth > 0.28 ? 0.26 + 0.18 * shape.teeth : 0.1
+      if (teethH > 0.05 && t < teethH) {
         const u = t / Math.max(0.05, teethH)
-        const band = 0.58 + 0.42 * Math.sin(u * Math.PI)
-        col = scale(tooth, band * Math.min(1.15, light))
-        const gapPhase = (x - cx) / 4.7
-        if (Math.abs(gapPhase - Math.round(gapPhase)) < 0.08 && u > 0.18 && u < 0.82) {
-          col = scale(col, 0.76)
-        }
-        if (u > 0.72) col = mix(col, scale(lip, 0.35), (u - 0.72) / 0.28)
-      } else if (teeth && t < 0.14) {
-        col = scale(col, 0.62)
-      } else if (!oo && shape.jaw > 0.45 && t > 0.5 && t < 0.84 && ax < 0.55) {
-        const tongue = smoothstep(0.5, 0.62, t) * (1 - smoothstep(0.74, 0.88, t)) * (1 - ax)
-        const tongueCol = {
-          r: lip.r * 0.62 + 24,
-          g: lip.g * 0.38 + 8,
-          b: lip.b * 0.36 + 10,
-          a: 255,
-        }
-        col = mix(col, tongueCol, tongue * 0.85)
+        col = scale(tooth, 0.74 + 0.26 * Math.sin(u * Math.PI))
+        const gapPhase = (x - cx) / 4.1
+        if (Math.abs(gapPhase - Math.round(gapPhase)) < 0.09 && u > 0.18 && u < 0.82) col = scale(col, 0.7)
+        if (u > 0.76) col = mix(col, scale(lip, 0.3), (u - 0.76) / 0.24)
+      } else if (!oo && !labial && shape.jaw > 0.36 && t > 0.56 && t < 0.88 && Math.abs(nx) < 0.5) {
+        const tongue = smoothstep(0.56, 0.66, t) * (1 - smoothstep(0.78, 0.9, t)) * (1 - Math.abs(nx))
+        col = mix(col, tongueCol, tongue * 0.78)
       }
 
-      if (t > 0.62) col = mix(col, scale(lip, 0.82 + 0.18 * light), (t - 0.62) / 0.38)
-      if (t < 0.16) col = mix(sample(src, width, height, x, seam - 1), col, t / 0.16)
-      const rim = Math.min(t, 1 - t, (1 - ax) * 0.45)
-      if (rim < 0.18) col = mix(scale(lip, 0.7 + 0.25 * light), col, rim / 0.18)
+      if (t > 0.8) col = mix(col, scale(lip, 0.84 + 0.12 * light), (t - 0.8) / 0.2)
 
-      let alpha = side * side * smoothstep(bottom - 2, seam + span * 0.15, y)
+      let alpha = side * smoothstep(0, 0.06, t) * (1 - smoothstep(0.95, 1.03, t))
       if (oo) {
-        const holeCy = seam + span * 0.46
-        const hole = Math.hypot((x - cx) / (hw * 0.78), (y - holeCy) / (span * 0.5))
-        alpha *= smoothstep(1.08, 0.35, hole)
-        const ang = Math.atan2(y - holeCy, x - cx)
-        const rimLight = 0.55 + 0.5 * Math.max(0, Math.cos(ang - 2.5))
-        if (hole > 0.62 && hole < 1.05) col = mix(col, scale(lip, rimLight), smoothstep(0.62, 0.92, hole))
+        const hole = Math.hypot(nx / 0.9, (t - 0.5) / 0.5)
+        alpha *= smoothstep(1.1, 0.38, hole)
+        if (hole > 0.58) col = mix(col, scale(lip, 0.7 + 0.22 * light), smoothstep(0.58, 1.04, hole))
+        if (hole < 0.52) col = mix(col, deep, 0.62)
       }
-      write(dst, width, x, y, col, alpha)
+      write(dst, width, x, y, col, Math.max(alpha, 0) * 0.99)
     }
   }
 }
@@ -244,27 +354,31 @@ function paintBlink(
   blink: number,
 ) {
   if (blink < 0.04) return
-  const { cx, cy, rx, ry } = eye
-  const lid = lidColor(src, width, height, cx, cy, ry)
+  const rx = eye.rx * 1.04
+  const ry = eye.ry + 3.4
+  const cx = eye.cx
+  const cy = eye.cy + 2.4
+  const lid = lidColor(src, width, height, eye.cx, eye.cy, eye.ry)
+  const lashCol = scale(lid, 0.24)
   const x0 = Math.max(1, Math.floor(cx - rx - 1))
   const x1 = Math.min(width - 2, Math.ceil(cx + rx + 1))
-  const y0 = Math.max(1, Math.floor(cy - ry - 2))
-  const y1 = Math.min(height - 2, Math.ceil(cy + ry + 1))
+  const y0 = Math.max(1, Math.floor(cy - ry - 1))
+  const y1 = Math.min(height - 2, Math.ceil(cy + ry + 1.2))
   for (let y = y0; y <= y1; y += 1) {
     for (let x = x0; x <= x1; x += 1) {
       const nx = (x - cx) / rx
       const ny = (y - cy) / ry
       const ell = nx * nx + ny * ny
-      if (ell > 1.02) continue
-      const cover = cy - ry + blink * (2.25 * ry) * (1 - 0.22 * nx * nx)
-      if (y > cover) continue
-      const edge = smoothstep(1.02, 0.62, ell)
-      const brim = smoothstep(0, 1.6, cover - y)
-      const crease = smoothstep(ry * 0.9, 0, cover - y)
-      const lash = cover - y < 2.1
-      const lit = lash ? 0.32 : 0.74 + 0.2 * (1 - crease)
-      const col = scale(lid, lit * (1 - 0.08 * Math.max(0, nx)))
-      write(dst, width, x, y, col, edge * brim * Math.min(1, blink * 1.3))
+      if (ell > 0.98) continue
+      const orig = read(src, width, x, y)
+      if (isFrame(orig)) continue
+      const cover = cy - ry + blink * (2.22 * ry) * (1 - 0.1 * nx * nx)
+      const closed = blink > 0.92
+      if (!closed && y > cover + 0.3) continue
+      const edge = smoothstep(0.98, 0.62, ell)
+      const lash = !closed && cover - y < 1.45
+      const col = lash ? lashCol : scale(lid, 0.95 + 0.05 * (1 - Math.max(0, ny)))
+      write(dst, width, x, y, col, edge * (lash ? 0.97 : 0.99) * Math.min(1, 0.5 + blink * 0.55))
     }
   }
 }
@@ -278,17 +392,17 @@ function lidColor(
   ry: number,
 ): Rgba {
   const fallback = { r: 198, g: 142, b: 104, a: 255 }
-  const y = Math.min(height - 2, Math.round(cy + ry + 5))
+  const y = Math.min(height - 2, Math.round(cy + ry + 6))
   const x = Math.round(cx)
   for (let dy = 0; dy <= 8; dy += 1) {
     const pixel = read(src, width, Math.min(width - 1, Math.max(0, x)), Math.min(height - 1, y + dy))
-    if (isSkin(pixel) && !isTooth(pixel)) return pixel
+    if (isSkin(pixel) && !isTooth(pixel) && !isFrame(pixel)) return pixel
   }
   return fallback
 }
 
 export function faceNeedsPaint(shape: MouthShape, blink: number) {
-  return shape.jaw > 0.05 || shape.round > 0.45 || blink > 0.04
+  return shape.jaw > 0.03 || shape.round > 0.42 || blink > 0.04
 }
 
 /** Paint visemes and blinks into a copy of the pose. Returns the source when the face is at rest. */
@@ -303,7 +417,14 @@ export function paintFace(
 ): Uint8ClampedArray {
   if (!faceNeedsPaint(shape, blink)) return src
   scratch.set(src)
-  paintOpenMouth(src, scratch, width, height, pose.mouth, shape)
+  const speakingMouth = shape.jaw > 0.03 || shape.round > 0.42
+  if (speakingMouth) {
+    const { lip, skin, beard } = lipColors(src, width, height, pose.mouth)
+    coverOriginalMouth(src, scratch, width, height, pose.mouth, lip, skin, beard)
+    const metrics = visemeMetrics(pose.mouth, shape)
+    if (metrics.closed) paintClosedMouth(scratch, width, height, pose.mouth, shape, lip)
+    else paintOpenMouth(src, scratch, width, height, pose.mouth, shape, lip, skin)
+  }
   paintBlink(src, scratch, width, height, pose.eyes[0], blink)
   paintBlink(src, scratch, width, height, pose.eyes[1], blink)
   return scratch

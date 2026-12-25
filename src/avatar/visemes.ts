@@ -116,10 +116,10 @@ export function tokensForWord(raw: string): Token[] {
     else if (char === 'i' || char === 'y') pushToken(out, 'ee', 0.9)
     else if (char === 'o') pushToken(out, 'oo', 1)
     else if (char === 'u') pushToken(out, 'oo', 0.9)
-    else if (char === 'm' || char === 'b' || char === 'p') pushToken(out, 'smile', 0.55)
-    else if (char === 'f' || char === 'v') pushToken(out, 'teeth', 0.7)
-    else if (char === 'w') pushToken(out, 'oo', 0.45)
-    else if ('sztdnlckgxjr'.includes(char)) pushToken(out, 'teeth', 0.42)
+    else if (char === 'm' || char === 'b' || char === 'p') pushToken(out, 'smile', 0.72)
+    else if (char === 'f' || char === 'v') pushToken(out, 'teeth', 0.82)
+    else if (char === 'w') pushToken(out, 'oo', 0.5)
+    else if ('sztdnlckgxjr'.includes(char)) pushToken(out, 'teeth', 0.46)
     else pushToken(out, 'slight', 0.35)
     i += 1
   }
@@ -162,7 +162,10 @@ export function visemeAtProgress(raw: string, progress: number): VisemeId {
   const at = tokenAt(tokens, progress)
   const hasVowel = tokens.some((token) => VOWEL.has(token.viseme))
   if (!hasVowel) return at
-  if ((at === 'teeth' || at === 'smile' || at === 'slight') && progress > 0.2 && progress < 0.78) {
+  if ((at === 'teeth' || at === 'slight') && progress > 0.22 && progress < 0.76) {
+    return nearestVowel(tokens, progress)
+  }
+  if (at === 'smile' && progress > 0.28 && progress < 0.7) {
     return nearestVowel(tokens, progress)
   }
   return at

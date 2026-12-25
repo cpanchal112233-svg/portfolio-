@@ -25,7 +25,12 @@ export function GuideRail({ section }: { section: SectionMeta }) {
       <div className="guide-panel">
         {showFigure ? (
           <div className="guide-frame">
-            <ActorStage emphasis={section.emphasis} lipRef={voice.lipRef} compact={compact} />
+            <ActorStage
+              sectionId={section.id}
+              emphasis={section.emphasis}
+              lipRef={voice.lipRef}
+              compact={compact}
+            />
           </div>
         ) : null}
         <div className="guide-side">
