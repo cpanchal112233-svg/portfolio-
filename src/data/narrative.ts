@@ -1,62 +1,11 @@
 export type SectionId = 'about' | 'projects' | 'skills' | 'experience' | 'resume' | 'contact'
 
-/** Pose the guide can hold. Section `emphasis` is the opening gesture for that section. */
-export type Emphasis =
-  | 'welcome'
-  | 'point'
-  | 'present'
-  | 'reflect'
-  | 'invite'
-  | 'explain'
-  | 'celebrate'
-  | 'listen'
-  | 'laptop'
-  | 'confident'
-  | 'idea'
-  | 'point_up'
-  | 'excited'
-  | 'phone'
-  | 'handshake'
-  | 'casual_talk'
-
-export const poseIds: readonly Emphasis[] = [
-  'welcome',
-  'point',
-  'present',
-  'reflect',
-  'invite',
-  'explain',
-  'celebrate',
-  'listen',
-  'laptop',
-  'confident',
-  'idea',
-  'point_up',
-  'excited',
-  'phone',
-  'handshake',
-  'casual_talk',
-]
-
-/** Mid-speech gesture beats. The presenter changes hands every few seconds while talking. */
-export const gestureSequences: Record<SectionId, readonly Emphasis[]> = {
-  about: ['welcome', 'explain', 'idea', 'casual_talk', 'confident'],
-  projects: ['point', 'laptop', 'point_up', 'celebrate', 'excited'],
-  skills: ['present', 'laptop', 'idea', 'explain', 'celebrate'],
-  experience: ['reflect', 'explain', 'point_up', 'confident'],
-  resume: ['present', 'confident', 'celebrate'],
-  contact: ['invite', 'phone', 'handshake', 'welcome'],
-}
-
-export const idlePose: Emphasis = 'listen'
-
 export type SectionMeta = {
   id: SectionId
   nav: string
   index: string
   title: string
   subtitle: string
-  emphasis: Emphasis
 }
 
 export type Project = {
@@ -123,7 +72,6 @@ export const sections: SectionMeta[] = [
     index: '00',
     title: 'Introduction',
     subtitle: 'Full-stack and mobile products, from the data model to deploy.',
-    emphasis: 'welcome',
   },
   {
     id: 'projects',
@@ -131,7 +79,6 @@ export const sections: SectionMeta[] = [
     index: '01',
     title: 'Selected work',
     subtitle: 'Systems I designed, built, and shipped.',
-    emphasis: 'point',
   },
   {
     id: 'skills',
@@ -139,7 +86,6 @@ export const sections: SectionMeta[] = [
     index: '02',
     title: 'Skills',
     subtitle: 'The toolkit I use when the work has to go live.',
-    emphasis: 'present',
   },
   {
     id: 'experience',
@@ -147,7 +93,6 @@ export const sections: SectionMeta[] = [
     index: '03',
     title: 'Experience',
     subtitle: 'Roles, delivery, and study.',
-    emphasis: 'reflect',
   },
   {
     id: 'resume',
@@ -155,7 +100,6 @@ export const sections: SectionMeta[] = [
     index: '04',
     title: 'Resume',
     subtitle: 'The same facts, as a print-ready CV.',
-    emphasis: 'present',
   },
   {
     id: 'contact',
@@ -163,7 +107,6 @@ export const sections: SectionMeta[] = [
     index: '05',
     title: 'Contact',
     subtitle: 'London time. Email is the fastest way to reach me.',
-    emphasis: 'invite',
   },
 ]
 

@@ -1,0 +1,108 @@
+{
+  "background_hex": "#F3F0E7",
+  "background_rgb": [
+    243,
+    240,
+    231
+  ],
+  "background_source": "cpanchal112233-svg/portfolio- main, src/styles.css :root --bg: #f3f0e7 (page background). The guide panel behind the avatar is a vertical gradient #fbf9f3 to #e7e0d2, so a solid video cannot match that gradient at every point.",
+  "decoded_background_rgb_approx": [
+    244,
+    240,
+    230
+  ],
+  "note": "Generated clips had a slightly darker cream background. Background pixels were replaced with the portfolio colour, with a small pre-encode bias so H.264 yuv420p decodes to about RGB 244,240,230, within 1 level of #F3F0E7. idle.mp4 has audio stripped and was generated with the same first and last frame for looping.",
+  "aspect_ratio": "2:3",
+  "clips": [
+    {
+      "id": "idle",
+      "file": "idle.mp4",
+      "start_pose": "suit_16/listen.png",
+      "duration_seconds": 6.042,
+      "width": 480,
+      "height": 720,
+      "video_codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": false,
+      "audio_codec": null,
+      "bytes": 206894,
+      "loop": true,
+      "spoken_line_transcribed": null
+    },
+    {
+      "id": "about",
+      "file": "about.mp4",
+      "start_pose": "suit_16/about.png",
+      "duration_seconds": 6.058,
+      "width": 448,
+      "height": 672,
+      "video_codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": true,
+      "audio_codec": "aac",
+      "bytes": 362315,
+      "loop": false,
+      "spoken_line_transcribed": "Hello, I'm Chintan. I build full stack and mobile products from the data model through to a live deploy."
+    },
+    {
+      "id": "projects",
+      "file": "projects.mp4",
+      "start_pose": "suit_16/projects.png",
+      "duration_seconds": 6.058,
+      "width": 448,
+      "height": 672,
+      "video_codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": true,
+      "audio_codec": "aac",
+      "bytes": 362713,
+      "loop": false,
+      "spoken_line_transcribed": "These are the products I've shipped. TARU, ServeNow, SmartClinic, StudioFlow and RetailOS."
+    },
+    {
+      "id": "skills",
+      "file": "skills.mp4",
+      "start_pose": "suit_extra8/counting.png",
+      "duration_seconds": 6.058,
+      "width": 448,
+      "height": 672,
+      "video_codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": true,
+      "audio_codec": "aac",
+      "bytes": 395326,
+      "loop": false,
+      "spoken_line_transcribed": "This is the toolkit I ship with. React, TypeScript, Flutter, Node, and AWS."
+    },
+    {
+      "id": "experience",
+      "file": "experience.mp4",
+      "start_pose": "suit_16/experience.png",
+      "duration_seconds": 6.058,
+      "width": 448,
+      "height": 672,
+      "video_codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": true,
+      "audio_codec": "aac",
+      "bytes": 350870,
+      "loop": false,
+      "spoken_line_transcribed": "I'm a graphic designer at UK Digi Tech working between marketing and engineering."
+    },
+    {
+      "id": "contact",
+      "file": "contact.mp4",
+      "start_pose": "suit_16/contact.png",
+      "duration_seconds": 6.058,
+      "width": 448,
+      "height": 672,
+      "video_codec": "h264",
+      "pixel_format": "yuv420p",
+      "audio": true,
+      "audio_codec": "aac",
+      "bytes": 343837,
+      "loop": false,
+      "spoken_line_transcribed": "If you'd like to work together, email is the fastest way to reach me."
+    }
+  ]
+}

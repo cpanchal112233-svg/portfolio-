@@ -1,14 +1,12 @@
-import type { Emphasis, SectionId } from '../data/narrative'
-import type { LipSample } from '../avatar/visemes'
-import { PixarAvatar } from '../avatar/PixarAvatar'
+import type { Ref } from 'react'
+import { PixarVideoGuide, type PixarVideoHandle } from '../avatar/PixarVideoGuide'
 
 type ActorStageProps = {
-  sectionId: SectionId
-  emphasis: Emphasis
-  lipRef: { current: LipSample }
-  compact: boolean
+  playerRef: Ref<PixarVideoHandle>
+  reduceMotion: boolean
+  onEnded: () => void
 }
 
-export function ActorStage({ sectionId, emphasis, lipRef, compact }: ActorStageProps) {
-  return <PixarAvatar sectionId={sectionId} emphasis={emphasis} lipRef={lipRef} compact={compact} />
+export function ActorStage({ playerRef, reduceMotion, onEnded }: ActorStageProps) {
+  return <PixarVideoGuide ref={playerRef} reduceMotion={reduceMotion} onEnded={onEnded} />
 }

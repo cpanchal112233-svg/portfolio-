@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { PixarVideoHandle } from '../avatar/PixarVideoGuide'
 import type { SectionMeta } from '../data/narrative'
-import { useGuideVoice } from '../guide/useGuideVoice'
+import { useGuideVideo } from '../guide/useGuideVideo'
 import { ActorStage } from './ActorStage'
 
 export function GuideRail({ section }: { section: SectionMeta }) {
   const [compact, setCompact] = useState(false)
   const [open, setOpen] = useState(true)
-  const voice = useGuideVoice(section.id)
+  const playerRef = useRef<PixarVideoHandle>(null)
+  const voice = useGuideVideo(section.id, playerRef)
   const showFigure = !compact || open
 
   useEffect(() => {
@@ -17,33 +19,31 @@ export function GuideRail({ section }: { section: SectionMeta }) {
     return () => query.removeEventListener('change', update)
   }, [])
 
-  const hearLabel = voice.mode === 'blocked' ? 'Hear me introduce myself' : voice.mode === 'live' ? 'Mute' : 'Unmute'
-  const onHear = voice.mode === 'blocked' ? voice.hear : voice.toggleMute
+  const hearLabel = voice.needsUnmute
+    ? 'Unmute'
+    : voice.mode === 'blocked'
+      ? 'Hear Chintan'
+      : voice.mode === 'live'
+        ? 'Mute'
+        : 'Unmute'
+  const onHear = voice.mode === 'blocked' && !voice.needsUnmute ? voice.hear : voice.toggleMute
 
   return (
     <aside className={compact && !open ? 'guide is-collapsed' : 'guide'} aria-label="Portfolio guide">
       <div className="guide-panel">
-        {showFigure ? (
-          <div className="guide-frame">
-            <ActorStage
-              sectionId={section.id}
-              emphasis={section.emphasis}
-              lipRef={voice.lipRef}
-              compact={compact}
-            />
-          </div>
-        ) : null}
+        <div className={showFigure ? 'guide-frame' : 'guide-frame is-hidden'}>
+          <ActorStage
+            playerRef={playerRef}
+            reduceMotion={voice.reduceMotion}
+            onEnded={voice.handleEnded}
+          />
+        </div>
         <div className="guide-side">
-          <p className={voice.speaking ? 'guide-cue is-speaking' : 'guide-cue'}>
-            {voice.words.map((word, index) => (
-              <span className={word.current ? 'guide-word is-current' : 'guide-word'} key={`${word.text}-${index}`}>
-                {word.text}{' '}
-              </span>
-            ))}
-          </p>
+          <p className={voice.speaking ? 'guide-cue is-speaking' : 'guide-cue'}>{voice.caption}</p>
+          {voice.needsUnmute ? <p className="guide-unmute-hint">Sound is ready — tap Unmute to hear Chintan.</p> : null}
           <div className="guide-controls">
             <button
-              className={voice.mode === 'blocked' ? 'guide-btn is-primary' : 'guide-btn'}
+              className={voice.mode === 'blocked' || voice.needsUnmute ? 'guide-btn is-primary' : 'guide-btn'}
               type="button"
               onClick={() => void onHear()}
             >
