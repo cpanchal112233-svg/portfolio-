@@ -19,7 +19,7 @@ After a Vercel deploy, set `profile.portfolioUrl` and replace `PORTFOLIO_LIVE_UR
 ## Stack
 
 - React · Vite · TypeScript
-- 3D Pixar presenter, lip-synced to the guide voice
+- Animated Pixar video guide with idle and section clips
 
 ## Develop
 

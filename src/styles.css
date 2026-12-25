@@ -757,16 +757,21 @@ main > section + section {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 22px;
-  background:
-    radial-gradient(ellipse at 18% 80%, rgba(27, 25, 21, 0.12), transparent 42%),
-    linear-gradient(180deg, #fbf9f3 0%, #e7e0d2 100%);
+  background: #f4f0e6;
 }
 
 .guide-frame {
+  position: relative;
   width: 132px;
   height: 188px;
   flex: none;
   min-height: 0;
+  overflow: hidden;
+  background: #f4f0e6;
+}
+
+.guide-frame.is-hidden {
+  display: none;
 }
 
 .guide-side {
@@ -775,23 +780,52 @@ main > section + section {
   flex-direction: column;
   justify-content: flex-end;
   min-width: 0;
-  background: rgba(255, 252, 246, 0.82);
+  background: #f4f0e6;
 }
 
-.pixar-avatar {
+.pixar-video-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #f4f0e6;
+  -webkit-mask-image: radial-gradient(ellipse 92% 94% at 50% 48%, #000 64%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 94% at 50% 48%, #000 64%, transparent 100%);
+}
+
+.pixar-video-layer {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  background: #f4f0e6;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.pixar-video-layer.is-visible {
+  opacity: 1;
 }
 
 .guide-cue {
   margin: 0;
-  max-height: 4.8rem;
-  overflow: hidden;
+  max-height: 9.5rem;
+  overflow: auto;
   padding: 0.75rem 0.8rem 0.45rem;
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.35;
+}
+
+.guide-unmute-hint {
+  margin: 0;
+  padding: 0 0.8rem 0.35rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 620;
 }
 
 .guide-cue.is-speaking::before {
@@ -937,14 +971,23 @@ main > section + section {
     margin: 0 0.65rem max(0.65rem, env(safe-area-inset-bottom));
   }
 
+  .guide-panel {
+    flex-direction: column;
+  }
+
   .guide-frame {
-    width: 136px;
-    height: 196px;
+    width: 100%;
+    height: 168px;
   }
 
   .guide-cue {
-    max-height: 3.4rem;
-    padding: 0.45rem 0.6rem 0.2rem;
+    max-height: none;
+    padding: 0.55rem 0.75rem 0.3rem;
+    font-size: 0.86rem;
+  }
+
+  .guide-unmute-hint {
+    padding: 0 0.6rem 0.2rem;
   }
 
   .guide-controls {
@@ -994,7 +1037,7 @@ main > section + section {
   }
 
   .guide-side {
-    background: rgba(255, 252, 246, 0.86);
+    background: #f4f0e6;
   }
 
   .hero {
@@ -1083,7 +1126,8 @@ main > section + section {
   .btn,
   .nav-links a,
   .nav-cv,
-  .guide-cue.is-speaking::before {
+  .guide-cue.is-speaking::before,
+  .pixar-video-layer {
     animation: none;
     transition: none;
   }
