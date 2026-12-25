@@ -27,6 +27,17 @@ export function GuideRail({ section }: { section: SectionMeta }) {
         ? 'Mute'
         : 'Unmute'
   const onHear = voice.mode === 'blocked' && !voice.needsUnmute ? voice.hear : voice.toggleMute
+  const onStageActivate = () => {
+    if (voice.mode === 'blocked' && !voice.needsUnmute) {
+      void voice.hear()
+      return
+    }
+    if (voice.needsUnmute) {
+      void voice.toggleMute()
+      return
+    }
+    void voice.replay()
+  }
 
   return (
     <aside className={compact && !open ? 'guide is-collapsed' : 'guide'} aria-label="Portfolio guide">
@@ -36,6 +47,7 @@ export function GuideRail({ section }: { section: SectionMeta }) {
             playerRef={playerRef}
             reduceMotion={voice.reduceMotion}
             onEnded={voice.handleEnded}
+            onStageActivate={onStageActivate}
           />
         </div>
         <div className="guide-side">
