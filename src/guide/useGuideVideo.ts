@@ -22,9 +22,6 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
   const sectionRef = useRef(sectionId)
   const tourRef = useRef(false)
   const tokenRef = useRef(0)
-  const unlockedRef = useRef(false)
-  const clickPlayRef = useRef(false)
-  const booted = useRef(false)
 
   sectionRef.current = sectionId
 
@@ -42,6 +39,26 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
       if (!clip || !player) {
         player?.showIdle()
         setSpeaking(false)
+        if (tourRef.current) {
+          window.setTimeout(() => {
+            if (!tourRef.current) return
+            const current = sectionIds.indexOf(id)
+            const next = sectionIds[current + 1]
+            if (!next) {
+              tourRef.current = false
+              setTouring(false)
+              return
+            }
+            document.getElementById(next)?.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start',
+            })
+            window.setTimeout(() => {
+              if (!tourRef.current) return
+              void playSection(next, modeRef.current === 'live')
+            }, 420)
+          }, 900)
+        }
         return
       }
 
@@ -96,22 +113,7 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
 
   useEffect(() => {
     setCaptionId(sectionId)
-    if (!booted.current) {
-      booted.current = true
-      return
-    }
-    if (tourRef.current) return
-    if (!unlockedRef.current) {
-      playerRef.current?.showIdle()
-      setSpeaking(false)
-      return
-    }
-    if (clickPlayRef.current) {
-      clickPlayRef.current = false
-      return
-    }
-    void playSection(sectionId, modeRef.current === 'live')
-  }, [playSection, playerRef, sectionId])
+  }, [sectionId])
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -121,8 +123,6 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
       if (!link) return
       const id = link.getAttribute('href')?.slice(1) as SectionId | undefined
       if (!id || !sectionIds.includes(id)) return
-      unlockedRef.current = true
-      clickPlayRef.current = true
       void playSection(id, modeRef.current !== 'muted')
     }
     document.addEventListener('click', onClick)
@@ -147,7 +147,6 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
   }, [playerRef])
 
   const hear = useCallback(async () => {
-    unlockedRef.current = true
     document.getElementById('about')?.scrollIntoView({
       behavior: reduceMotion ? 'auto' : 'smooth',
       block: 'start',
@@ -157,7 +156,6 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
 
   const toggleMute = useCallback(async () => {
     if (modeRef.current === 'blocked' || needsUnmute) {
-      unlockedRef.current = true
       playerRef.current?.setMuted(false)
       await playSection(sectionRef.current === 'resume' ? 'about' : sectionRef.current, true)
       return
@@ -168,13 +166,11 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
       setNeedsUnmute(false)
       return
     }
-    unlockedRef.current = true
     playerRef.current?.setMuted(false)
     await playSection(sectionRef.current, true)
   }, [needsUnmute, playSection, playerRef, setVoiceMode])
 
   const replay = useCallback(async () => {
-    unlockedRef.current = true
     const sound = modeRef.current !== 'muted'
     await playSection(sectionRef.current, sound)
   }, [playSection])
@@ -190,7 +186,6 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
     }
     tourRef.current = true
     setTouring(true)
-    unlockedRef.current = true
     document.getElementById('about')?.scrollIntoView({
       behavior: reduceMotion ? 'auto' : 'smooth',
       block: 'start',

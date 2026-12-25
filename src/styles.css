@@ -971,14 +971,19 @@ main > section + section {
     margin: 0 0.65rem max(0.65rem, env(safe-area-inset-bottom));
   }
 
+  .guide-panel {
+    flex-direction: column;
+  }
+
   .guide-frame {
-    width: 136px;
-    height: 196px;
+    width: 100%;
+    height: 168px;
   }
 
   .guide-cue {
-    max-height: 6.4rem;
-    padding: 0.45rem 0.6rem 0.2rem;
+    max-height: none;
+    padding: 0.55rem 0.75rem 0.3rem;
+    font-size: 0.86rem;
   }
 
   .guide-unmute-hint {
