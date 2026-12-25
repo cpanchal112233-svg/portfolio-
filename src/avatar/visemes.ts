@@ -37,7 +37,7 @@ function pushToken(out: Token[], viseme: VisemeId, weight: number) {
   else out.push({ viseme, weight })
 }
 
-/** Cartoon viseme timeline for one word. Vowels hold; consonants sit on the edges. */
+/** Viseme timeline for one word. Vowels hold; consonants sit on the edges. */
 export function tokensForWord(raw: string): Token[] {
   const word = raw.toLowerCase().replace(/[^a-z]/g, '')
   if (!word) return [{ viseme: 'slight', weight: 1 }]
