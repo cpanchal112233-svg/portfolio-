@@ -1,7 +1,54 @@
 export type SectionId = 'about' | 'projects' | 'skills' | 'experience' | 'resume' | 'contact'
 
-/** Pose the guide holds while a section is in view. */
-export type Emphasis = 'welcome' | 'point' | 'present' | 'reflect' | 'invite'
+/** Pose the guide can hold. Section `emphasis` is the opening gesture for that section. */
+export type Emphasis =
+  | 'welcome'
+  | 'point'
+  | 'present'
+  | 'reflect'
+  | 'invite'
+  | 'explain'
+  | 'celebrate'
+  | 'listen'
+  | 'laptop'
+  | 'confident'
+  | 'idea'
+  | 'point_up'
+  | 'excited'
+  | 'phone'
+  | 'handshake'
+  | 'casual_talk'
+
+export const poseIds: readonly Emphasis[] = [
+  'welcome',
+  'point',
+  'present',
+  'reflect',
+  'invite',
+  'explain',
+  'celebrate',
+  'listen',
+  'laptop',
+  'confident',
+  'idea',
+  'point_up',
+  'excited',
+  'phone',
+  'handshake',
+  'casual_talk',
+]
+
+/** Mid-speech gesture beats. The presenter changes hands every few seconds while talking. */
+export const gestureSequences: Record<SectionId, readonly Emphasis[]> = {
+  about: ['welcome', 'explain', 'idea', 'casual_talk', 'confident'],
+  projects: ['point', 'laptop', 'point_up', 'celebrate', 'excited'],
+  skills: ['present', 'laptop', 'idea', 'explain', 'celebrate'],
+  experience: ['reflect', 'explain', 'point_up', 'confident'],
+  resume: ['present', 'confident', 'celebrate'],
+  contact: ['invite', 'phone', 'handshake', 'welcome'],
+}
+
+export const idlePose: Emphasis = 'listen'
 
 export type SectionMeta = {
   id: SectionId

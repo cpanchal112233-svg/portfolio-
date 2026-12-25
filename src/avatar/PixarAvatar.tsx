@@ -1,5 +1,11 @@
 import { useLayoutEffect, useRef } from 'react'
-import type { Emphasis } from '../data/narrative'
+import {
+  gestureSequences,
+  idlePose,
+  poseIds,
+  type Emphasis,
+  type SectionId,
+} from '../data/narrative'
 import type { LipSample } from './visemes'
 import { REST_LIP } from './visemes'
 import { createPerformance, stepPerformance, type MotionFrame } from './performance'
@@ -7,6 +13,7 @@ import { faceNeedsPaint, paintFace } from './paintFace'
 import { FRAME_H, FRAME_W, facePose, type FacePose } from './poses'
 
 type PixarAvatarProps = {
+  sectionId: SectionId
   emphasis: Emphasis
   lipRef: { current: LipSample }
   compact: boolean
@@ -17,6 +24,9 @@ type LoadedPose = {
   image: HTMLImageElement
   pixels: Uint8ClampedArray
 }
+
+const GESTURE_HOLD_S = 2.85
+const SPEECH_HOLD_S = 0.28
 
 function loadPose(emphasis: Emphasis): Promise<LoadedPose> {
   const pose = facePose(emphasis)
@@ -59,6 +69,9 @@ function drawFigure(
   frameH: number,
   motion: MotionFrame,
   poseKey: 'from' | 'to',
+  alpha: number,
+  bounceBoost: number,
+  poseScale = 1,
 ) {
   const sw = FRAME_W
   const sh = FRAME_H
@@ -70,9 +83,10 @@ function drawFigure(
   const emphasis = poseKey === 'to' ? motion.to : motion.from
   const wave = emphasis === 'welcome' ? 1 : 0
   const ox = (motion.sway * (0.45 + wave * 0.35) + motion.lean * sh * 0.28) * fit
-  const oy = (motion.nod * 0.34 + motion.bounce * 0.4 + motion.breath * 0.16) * fit
-  const breath = 1 + motion.breath * 0.00085
+  const oy = (motion.nod * 0.38 + (motion.bounce + bounceBoost) * 0.46 + motion.breath * 0.16) * fit
+  const breath = (1 + motion.breath * 0.0009 + bounceBoost * 0.00055) * poseScale
   ctx.save()
+  ctx.globalAlpha = Math.max(0, Math.min(1, alpha))
   ctx.translate(dx + dw / 2 + ox, baseY + dh)
   ctx.scale(breath, breath)
   ctx.translate(-dw / 2, -dh + oy / breath)
@@ -80,10 +94,21 @@ function drawFigure(
   ctx.restore()
 }
 
-export function PixarAvatar({ emphasis, lipRef, compact }: PixarAvatarProps) {
+function sectionPriority(sectionId: SectionId, opening: Emphasis): Emphasis[] {
+  const sequence = gestureSequences[sectionId]
+  const ordered: Emphasis[] = [opening, idlePose]
+  for (const pose of sequence) {
+    if (!ordered.includes(pose)) ordered.push(pose)
+  }
+  return ordered
+}
+
+export function PixarAvatar({ sectionId, emphasis, lipRef, compact }: PixarAvatarProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const sectionRef = useRef(sectionId)
   const emphasisRef = useRef(emphasis)
   const compactRef = useRef(compact)
+  sectionRef.current = sectionId
   emphasisRef.current = emphasis
   compactRef.current = compact
 
@@ -95,13 +120,23 @@ export function PixarAvatar({ emphasis, lipRef, compact }: PixarAvatarProps) {
 
     let alive = true
     let raf = 0
+    let started = false
     const poses = new Map<Emphasis, LoadedPose>()
+    const pending = new Map<Emphasis, Promise<void>>()
     const plates = new Map<Emphasis, HTMLCanvasElement>()
     const scratches = new Map<Emphasis, Uint8ClampedArray>()
     const imageData = new Map<Emphasis, ImageData>()
     const perf = createPerformance(emphasisRef.current)
     let last = performance.now()
+    let lastDrawn: Emphasis | null = null
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const gesture = {
+      section: sectionRef.current,
+      index: 0,
+      hold: GESTURE_HOLD_S,
+      speaking: false,
+      silence: 0,
+    }
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
@@ -149,14 +184,79 @@ export function PixarAvatar({ emphasis, lipRef, compact }: PixarAvatarProps) {
       return plate
     }
 
+    const ensurePose = (id: Emphasis) => {
+      if (poses.has(id)) return Promise.resolve()
+      const existing = pending.get(id)
+      if (existing) return existing
+      const task = loadPose(id)
+        .then((loaded) => {
+          if (alive) poses.set(id, loaded)
+        })
+        .catch(() => undefined)
+        .finally(() => {
+          pending.delete(id)
+        })
+      pending.set(id, task)
+      return task
+    }
+
+    const pickGesture = (speaking: boolean, dt: number, reduceMotion: boolean): Emphasis => {
+      const section = sectionRef.current
+      const sequence = gestureSequences[section]
+      if (section !== gesture.section) {
+        gesture.section = section
+        gesture.index = 0
+        gesture.hold = GESTURE_HOLD_S
+      }
+      if (!speaking) {
+        gesture.silence += dt
+        if (gesture.speaking && gesture.silence < SPEECH_HOLD_S) {
+          return sequence[gesture.index] ?? emphasisRef.current
+        }
+        gesture.speaking = false
+        gesture.index = 0
+        gesture.hold = GESTURE_HOLD_S
+        return idlePose
+      }
+      gesture.silence = 0
+      if (!gesture.speaking) {
+        gesture.speaking = true
+        gesture.index = 0
+        gesture.hold = GESTURE_HOLD_S
+        return sequence[0] ?? emphasisRef.current
+      }
+      if (reduceMotion) return sequence[0] ?? emphasisRef.current
+      gesture.hold -= dt
+      if (gesture.hold <= 0 && gesture.index < sequence.length - 1) {
+        gesture.index += 1
+        gesture.hold = GESTURE_HOLD_S
+      }
+      return sequence[gesture.index] ?? emphasisRef.current
+    }
+
     const frame = (now: number) => {
       if (!alive) return
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
       resize()
       const sample = lipRef.current ?? REST_LIP
+      const reduceMotion = motionQuery.matches
+      const wanted = pickGesture(sample.speaking, dt, reduceMotion)
+      void ensurePose(wanted)
+      const sequence = gestureSequences[sectionRef.current]
+      const upcoming = sequence[Math.min(gesture.index + 1, sequence.length - 1)]
+      if (upcoming) void ensurePose(upcoming)
+      void ensurePose(idlePose)
+
+      const fallback =
+        lastDrawn && poses.has(lastDrawn)
+          ? lastDrawn
+          : poses.has(emphasisRef.current)
+            ? emphasisRef.current
+            : wanted
+      const available = poses.has(wanted) ? wanted : fallback
       const motionScale = compactRef.current ? 0.72 : 1
-      const motion = stepPerformance(perf, sample, emphasisRef.current, now / 1000, dt, motionQuery.matches)
+      const motion = stepPerformance(perf, sample, available, now / 1000, dt, reduceMotion)
       const scaled: MotionFrame = {
         ...motion,
         breath: motion.breath * motionScale,
@@ -165,26 +265,59 @@ export function PixarAvatar({ emphasis, lipRef, compact }: PixarAvatarProps) {
         bounce: motion.bounce * motionScale,
         lean: motion.lean * motionScale,
       }
-      canvas.dataset.pose = scaled.to
-      canvas.dataset.viseme = sample.viseme
-      canvas.dataset.speaking = sample.speaking ? 'true' : 'false'
 
       const w = canvas.width
       const h = canvas.height
       ctx.clearRect(0, 0, w, h)
       drawShadow(ctx, w, h)
 
+      const mix = scaled.mix
+      const bounceBoost = mix < 1 ? Math.sin(mix * Math.PI) * 8 : 0
+      const fromPlate = mix < 0.995 ? renderPlate(scaled.from, scaled) : null
       const toPlate = renderPlate(scaled.to, scaled)
-      if (toPlate) drawFigure(ctx, toPlate, w, h, scaled, 'to')
+      if (fromPlate && toPlate && mix < 0.995) {
+        // Dip through a clear midpoint so two full-body poses never overlap.
+        const dip = Math.sin(mix * Math.PI)
+        const poseScale = 1 - 0.038 * dip
+        if (mix < 0.5) {
+          const t = mix / 0.5
+          drawFigure(ctx, fromPlate, w, h, scaled, 'from', 1 - t, bounceBoost * (1 - t), poseScale)
+        } else {
+          const t = (mix - 0.5) / 0.5
+          drawFigure(ctx, toPlate, w, h, scaled, 'to', t, bounceBoost * t, poseScale)
+        }
+      } else if (toPlate) {
+        drawFigure(ctx, toPlate, w, h, scaled, 'to', 1, bounceBoost)
+      } else if (fromPlate) {
+        drawFigure(ctx, fromPlate, w, h, scaled, 'from', 1, 0)
+      }
+      if (toPlate || fromPlate) lastDrawn = scaled.to
       raf = requestAnimationFrame(frame)
     }
 
-    const ids: Emphasis[] = ['welcome', 'point', 'present', 'reflect', 'invite']
-    void Promise.all(ids.map(async (id) => ({ id, loaded: await loadPose(id) }))).then((loaded) => {
-      if (!alive) return
-      loaded.forEach(({ id, loaded: entry }) => poses.set(id, entry))
+    const start = () => {
+      if (!alive || started) return
+      started = true
       raf = requestAnimationFrame(frame)
+    }
+
+    const opening = emphasisRef.current
+    const priority = sectionPriority(sectionRef.current, opening)
+    void Promise.all([ensurePose(opening), ensurePose(idlePose)]).then(() => {
+      start()
+      priority.forEach((id) => {
+        void ensurePose(id)
+      })
     })
+
+    const idle = window.requestIdleCallback?.bind(window)
+    const preloadRest = () => {
+      poseIds.forEach((id) => {
+        void ensurePose(id)
+      })
+    }
+    if (idle) idle(preloadRest)
+    else window.setTimeout(preloadRest, 280)
 
     const onResize = () => resize()
     window.addEventListener('resize', onResize)
