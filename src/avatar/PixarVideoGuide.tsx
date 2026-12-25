@@ -10,26 +10,32 @@ export type PixarVideoHandle = {
 type PixarVideoGuideProps = {
   reduceMotion: boolean
   onEnded: () => void
+  onStageActivate?: () => void
 }
 
 const CROSSFADE_MS = 280
+const IDLE_SRC = `${CLIP_SRC.idle}#t=0.001`
+const INLINE_VIDEO_ATTRS = { 'webkit-playsinline': 'true' } as const
 
-function waitForFrame(video: HTMLVideoElement) {
-  if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) return Promise.resolve()
-  return new Promise<void>((resolve, reject) => {
-    const finish = (ok: boolean) => {
-      video.removeEventListener('loadeddata', onReady)
-      video.removeEventListener('canplay', onReady)
-      video.removeEventListener('error', onError)
-      if (ok) resolve()
-      else reject(new Error('video'))
-    }
-    const onReady = () => finish(true)
-    const onError = () => finish(false)
-    video.addEventListener('loadeddata', onReady)
-    video.addEventListener('canplay', onReady)
-    video.addEventListener('error', onError)
-  })
+function isNotAllowedError(error: unknown) {
+  return error instanceof DOMException && error.name === 'NotAllowedError'
+}
+
+function applyInlinePlayback(video: HTMLVideoElement) {
+  video.playsInline = true
+  video.setAttribute('playsinline', '')
+  video.setAttribute('webkit-playsinline', 'true')
+}
+
+function clipSrcMatches(video: HTMLVideoElement, nextSrc: string) {
+  const attr = video.getAttribute('src')
+  if (attr === nextSrc) return true
+  if (!video.src) return false
+  try {
+    return new URL(video.src, window.location.href).pathname === nextSrc
+  } catch {
+    return false
+  }
 }
 
 async function playSafe(video: HTMLVideoElement) {
@@ -42,7 +48,7 @@ async function playSafe(video: HTMLVideoElement) {
 }
 
 export const PixarVideoGuide = forwardRef<PixarVideoHandle, PixarVideoGuideProps>(function PixarVideoGuide(
-  { reduceMotion, onEnded },
+  { reduceMotion, onEnded, onStageActivate },
   ref,
 ) {
   const idleRef = useRef<HTMLVideoElement>(null)
@@ -52,16 +58,25 @@ export const PixarVideoGuide = forwardRef<PixarVideoHandle, PixarVideoGuideProps
   const mutedRef = useRef(false)
   const reduceRef = useRef(reduceMotion)
   const onEndedRef = useRef(onEnded)
+  const onStageActivateRef = useRef(onStageActivate)
+  const finishedRef = useRef(false)
   const [sectionVisible, setSectionVisible] = useState(false)
   const [activeClip, setActiveClip] = useState<VideoClipId>('idle')
-  const [sectionSrc, setSectionSrc] = useState(CLIP_SRC.about)
 
   reduceRef.current = reduceMotion
   onEndedRef.current = onEnded
+  onStageActivateRef.current = onStageActivate
+
+  const notifyEnded = () => {
+    if (clipRef.current === 'idle' || finishedRef.current) return
+    finishedRef.current = true
+    onEndedRef.current()
+  }
 
   const showIdle = () => {
     tokenRef.current += 1
     clipRef.current = 'idle'
+    finishedRef.current = true
     setActiveClip('idle')
     setSectionVisible(false)
     const section = sectionRef.current
@@ -69,6 +84,7 @@ export const PixarVideoGuide = forwardRef<PixarVideoHandle, PixarVideoGuideProps
     const idle = idleRef.current
     if (!idle) return
     idle.muted = true
+    idle.defaultMuted = true
     if (reduceRef.current) {
       idle.pause()
       return
@@ -81,7 +97,10 @@ export const PixarVideoGuide = forwardRef<PixarVideoHandle, PixarVideoGuideProps
     setMuted: (nextMuted: boolean) => {
       mutedRef.current = nextMuted
       const section = sectionRef.current
-      if (section && clipRef.current !== 'idle') section.muted = nextMuted
+      if (section && clipRef.current !== 'idle') {
+        section.muted = nextMuted
+        section.defaultMuted = nextMuted
+      }
     },
     playClip: async (clip, options) => {
       if (clip === 'idle') {
@@ -91,48 +110,54 @@ export const PixarVideoGuide = forwardRef<PixarVideoHandle, PixarVideoGuideProps
 
       const token = ++tokenRef.current
       clipRef.current = clip
+      finishedRef.current = false
       setActiveClip(clip)
       const section = sectionRef.current
       const idle = idleRef.current
       if (!section) return 'blocked'
 
+      applyInlinePlayback(section)
+
       const nextSrc = CLIP_SRC[clip]
-      const srcChanged = section.getAttribute('src') !== nextSrc
-      if (srcChanged) {
-        setSectionSrc(nextSrc)
-        section.src = nextSrc
-        section.load()
-      }
-
-      try {
-        if (srcChanged || section.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
-          await waitForFrame(section)
-        }
-      } catch {
-        if (token === tokenRef.current) showIdle()
-        return 'blocked'
-      }
-      if (token !== tokenRef.current) return 'blocked'
-
-      try {
-        section.currentTime = 0
-      } catch {
-        // Some browsers throw if the media is not yet seekable.
-      }
-
+      const srcChanged = !clipSrcMatches(section, nextSrc)
       const wantSound = options.sound && !mutedRef.current
-      section.muted = !wantSound
-      let started = await playSafe(section)
-      let result: 'playing' | 'muted' | 'blocked' = started ? (section.muted ? 'muted' : 'playing') : 'blocked'
 
-      if (!started && wantSound) {
-        section.muted = true
-        started = await playSafe(section)
-        result = started ? 'muted' : 'blocked'
+      section.muted = !wantSound
+      section.defaultMuted = !wantSound
+
+      if (srcChanged) {
+        section.src = nextSrc
+      } else {
+        try {
+          section.currentTime = 0
+        } catch {
+          // Some browsers throw if the media is not yet seekable.
+        }
+      }
+
+      // iOS Safari drops the user-gesture token across any await, and
+      // preload="metadata" often will not fire loadeddata until play() runs.
+      const playPromise = section.play()
+
+      let result: 'playing' | 'muted' | 'blocked' = 'blocked'
+      try {
+        await playPromise
+        result = section.muted ? 'muted' : 'playing'
+      } catch (error) {
+        if (wantSound && isNotAllowedError(error)) {
+          section.muted = true
+          section.defaultMuted = true
+          try {
+            await section.play()
+            result = 'muted'
+          } catch {
+            result = 'blocked'
+          }
+        }
       }
 
       if (token !== tokenRef.current) return 'blocked'
-      if (!started) {
+      if (result === 'blocked') {
         showIdle()
         return 'blocked'
       }
@@ -140,6 +165,7 @@ export const PixarVideoGuide = forwardRef<PixarVideoHandle, PixarVideoGuideProps
       setSectionVisible(true)
       if (idle && !reduceRef.current) {
         idle.muted = true
+        idle.defaultMuted = true
         void playSafe(idle)
       }
       return result
@@ -148,9 +174,20 @@ export const PixarVideoGuide = forwardRef<PixarVideoHandle, PixarVideoGuideProps
 
   useEffect(() => {
     const idle = idleRef.current
+    const section = sectionRef.current
+    if (idle) {
+      applyInlinePlayback(idle)
+      idle.defaultMuted = true
+      idle.muted = true
+    }
+    if (section) {
+      applyInlinePlayback(section)
+      section.defaultMuted = true
+      section.muted = true
+      if (!section.getAttribute('src')) section.src = CLIP_SRC.about
+    }
+
     if (!idle) return
-    idle.muted = true
-    idle.defaultMuted = true
     if (reduceMotion) {
       idle.pause()
       try {
@@ -174,13 +211,30 @@ export const PixarVideoGuide = forwardRef<PixarVideoHandle, PixarVideoGuideProps
   useEffect(() => {
     const section = sectionRef.current
     if (!section) return
-    const handleEnded = () => {
-      if (clipRef.current === 'idle') return
-      onEndedRef.current()
+    const handleEnded = () => notifyEnded()
+    const handlePause = () => {
+      if (section.ended) notifyEnded()
     }
     section.addEventListener('ended', handleEnded)
-    return () => section.removeEventListener('ended', handleEnded)
+    section.addEventListener('pause', handlePause)
+    return () => {
+      section.removeEventListener('ended', handleEnded)
+      section.removeEventListener('pause', handlePause)
+    }
   }, [])
+
+  useEffect(() => {
+    if (!sectionVisible) return undefined
+    const timer = window.setInterval(() => {
+      const section = sectionRef.current
+      if (!section || clipRef.current === 'idle' || finishedRef.current) return
+      const finished =
+        section.ended ||
+        (section.paused && section.duration > 0 && section.currentTime >= section.duration - 0.12)
+      if (finished) notifyEnded()
+    }, 200)
+    return () => window.clearInterval(timer)
+  }, [sectionVisible])
 
   useEffect(() => {
     if (sectionVisible) return undefined
@@ -192,11 +246,15 @@ export const PixarVideoGuide = forwardRef<PixarVideoHandle, PixarVideoGuideProps
   }, [sectionVisible])
 
   return (
-    <div className="pixar-video-stage" data-clip={sectionVisible ? activeClip : 'idle'}>
+    <div
+      className="pixar-video-stage"
+      data-clip={sectionVisible ? activeClip : 'idle'}
+      onClick={() => onStageActivateRef.current?.()}
+    >
       <video
         ref={idleRef}
         className={sectionVisible ? 'pixar-video-layer' : 'pixar-video-layer is-visible'}
-        src={CLIP_SRC.idle}
+        src={IDLE_SRC}
         muted
         loop
         autoPlay={!reduceMotion}
@@ -205,16 +263,16 @@ export const PixarVideoGuide = forwardRef<PixarVideoHandle, PixarVideoGuideProps
         poster="/videos/avatar/idle-poster.jpg"
         aria-hidden="true"
         data-guide-video="idle"
+        {...INLINE_VIDEO_ATTRS}
       />
       <video
         ref={sectionRef}
         className={sectionVisible ? 'pixar-video-layer is-visible' : 'pixar-video-layer'}
-        src={sectionSrc}
-        muted
         playsInline
         preload="metadata"
         aria-hidden="true"
         data-guide-video="section"
+        {...INLINE_VIDEO_ATTRS}
       />
     </div>
   )
