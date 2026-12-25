@@ -4,243 +4,243 @@
     "words": [
       {
         "text": "Hello",
-        "start": 0.1,
-        "end": 0.582
+        "start": 0.0,
+        "end": 1.04
       },
       {
         "text": "I'm",
-        "start": 0.803,
-        "end": 0.998
+        "start": 1.4,
+        "end": 1.66
       },
       {
         "text": "Chintan",
-        "start": 1.011,
-        "end": 1.571
+        "start": 1.66,
+        "end": 1.86
       },
       {
         "text": "I",
-        "start": 2.472,
-        "end": 2.615
-      },
-      {
-        "text": "build",
-        "start": 2.628,
+        "start": 2.92,
         "end": 2.98
       },
       {
+        "text": "build",
+        "start": 2.98,
+        "end": 3.2
+      },
+      {
         "text": "full-stack",
-        "start": 2.993,
-        "end": 3.592
+        "start": 3.2,
+        "end": 3.76
       },
       {
         "text": "and",
-        "start": 3.605,
-        "end": 3.709
+        "start": 3.76,
+        "end": 4.0
       },
       {
         "text": "mobile",
-        "start": 3.722,
-        "end": 4.204
+        "start": 4.0,
+        "end": 4.3
       },
       {
         "text": "products",
-        "start": 4.217,
-        "end": 4.764
+        "start": 4.3,
+        "end": 4.82
       },
       {
         "text": "from",
-        "start": 4.972,
-        "end": 5.115
+        "start": 5.26,
+        "end": 5.48
       },
       {
         "text": "the",
-        "start": 5.128,
-        "end": 5.219
+        "start": 5.48,
+        "end": 5.64
       },
       {
         "text": "data",
-        "start": 5.232,
-        "end": 5.545
+        "start": 5.64,
+        "end": 5.86
       },
       {
         "text": "model",
-        "start": 5.558,
-        "end": 5.87
+        "start": 5.86,
+        "end": 6.2
       },
       {
         "text": "through",
-        "start": 5.883,
-        "end": 6.17
+        "start": 6.2,
+        "end": 6.9
       },
       {
         "text": "to",
-        "start": 6.183,
-        "end": 6.313
+        "start": 6.9,
+        "end": 7.3
       },
       {
         "text": "a",
-        "start": 6.326,
-        "end": 6.378
+        "start": 7.3,
+        "end": 7.44
       },
       {
         "text": "live",
-        "start": 6.391,
-        "end": 6.704
+        "start": 7.44,
+        "end": 7.64
       },
       {
         "text": "deploy",
-        "start": 6.717,
-        "end": 7.251
+        "start": 7.64,
+        "end": 7.83
       },
       {
         "text": "I'm",
-        "start": 8.149,
-        "end": 8.37
+        "start": 8.96,
+        "end": 9.2
       },
       {
         "text": "based",
-        "start": 8.383,
-        "end": 8.696
+        "start": 9.2,
+        "end": 9.38
       },
       {
         "text": "in",
-        "start": 8.709,
-        "end": 8.813
+        "start": 9.38,
+        "end": 9.6
       },
       {
         "text": "London",
-        "start": 8.826,
-        "end": 9.321
+        "start": 9.6,
+        "end": 9.71
       },
       {
         "text": "I",
-        "start": 10.219,
-        "end": 10.376
+        "start": 10.5,
+        "end": 10.6
       },
       {
         "text": "have",
-        "start": 10.389,
-        "end": 10.571
+        "start": 10.6,
+        "end": 10.74
       },
       {
         "text": "a",
-        "start": 10.584,
-        "end": 10.623
+        "start": 10.74,
+        "end": 10.92
       },
       {
         "text": "master's",
-        "start": 10.636,
-        "end": 11.118
+        "start": 10.92,
+        "end": 11.1
       },
       {
         "text": "in",
-        "start": 11.131,
-        "end": 11.235
+        "start": 11.1,
+        "end": 11.52
       },
       {
         "text": "computer",
-        "start": 11.248,
-        "end": 11.704
+        "start": 11.52,
+        "end": 11.9
       },
       {
         "text": "science",
-        "start": 11.717,
-        "end": 12.133
+        "start": 11.9,
+        "end": 12.3
       },
       {
         "text": "from",
-        "start": 12.146,
-        "end": 12.29
+        "start": 12.3,
+        "end": 12.92
       },
       {
         "text": "the",
-        "start": 12.303,
-        "end": 12.368
+        "start": 12.92,
+        "end": 13.06
       },
       {
         "text": "University",
-        "start": 12.381,
-        "end": 13.123
+        "start": 13.06,
+        "end": 13.5
       },
       {
         "text": "of",
-        "start": 13.136,
-        "end": 13.227
+        "start": 13.5,
+        "end": 13.88
       },
       {
         "text": "East",
-        "start": 13.24,
-        "end": 13.488
+        "start": 13.88,
+        "end": 14.2
       },
       {
         "text": "London",
-        "start": 13.501,
-        "end": 13.943
+        "start": 14.2,
+        "end": 14.62
       },
       {
         "text": "and",
-        "start": 14.165,
-        "end": 14.282
+        "start": 14.62,
+        "end": 15.44
       },
       {
         "text": "I'm",
-        "start": 14.295,
-        "end": 14.425
+        "start": 15.44,
+        "end": 15.62
       },
       {
         "text": "an",
-        "start": 14.438,
-        "end": 14.568
+        "start": 15.62,
+        "end": 15.76
       },
       {
         "text": "AWS",
-        "start": 14.581,
-        "end": 15.31
+        "start": 15.76,
+        "end": 16.32
       },
       {
         "text": "Certified",
-        "start": 15.323,
-        "end": 15.948
+        "start": 16.32,
+        "end": 17.02
       },
       {
         "text": "Cloud",
-        "start": 15.961,
-        "end": 16.326
+        "start": 17.02,
+        "end": 17.52
       },
       {
         "text": "Practitioner",
-        "start": 16.339,
-        "end": 17.029
+        "start": 17.52,
+        "end": 17.92
       },
       {
         "text": "I'll",
-        "start": 17.928,
-        "end": 18.136
+        "start": 19.24,
+        "end": 19.48
       },
       {
         "text": "walk",
-        "start": 18.149,
-        "end": 18.383
+        "start": 19.48,
+        "end": 19.7
       },
       {
         "text": "you",
-        "start": 18.396,
-        "end": 18.514
+        "start": 19.7,
+        "end": 19.92
       },
       {
         "text": "through",
-        "start": 18.527,
-        "end": 18.787
+        "start": 19.92,
+        "end": 20.12
       },
       {
         "text": "the",
-        "start": 18.8,
-        "end": 18.891
+        "start": 20.12,
+        "end": 20.26
       },
       {
         "text": "work",
-        "start": 18.904,
-        "end": 19.399
+        "start": 20.26,
+        "end": 20.4
       }
     ]
   },
@@ -249,268 +249,268 @@
     "words": [
       {
         "text": "These",
-        "start": 0.1,
-        "end": 0.491
+        "start": 0.0,
+        "end": 0.26
       },
       {
         "text": "are",
-        "start": 0.504,
-        "end": 0.556
+        "start": 0.26,
+        "end": 0.38
       },
       {
         "text": "the",
-        "start": 0.569,
-        "end": 0.686
+        "start": 0.38,
+        "end": 0.5
       },
       {
         "text": "products",
-        "start": 0.699,
-        "end": 1.168
+        "start": 0.5,
+        "end": 0.86
       },
       {
         "text": "I've",
-        "start": 1.181,
-        "end": 1.402
+        "start": 0.86,
+        "end": 1.16
       },
       {
         "text": "shipped",
-        "start": 1.415,
-        "end": 1.884
+        "start": 1.16,
+        "end": 1.34
       },
       {
         "text": "TARU",
-        "start": 2.784,
-        "end": 3.253
+        "start": 2.3,
+        "end": 2.44
       },
       {
         "text": "is",
-        "start": 3.266,
-        "end": 3.422
+        "start": 2.44,
+        "end": 2.72
       },
       {
         "text": "my",
-        "start": 3.435,
-        "end": 3.605
+        "start": 2.72,
+        "end": 2.92
       },
       {
         "text": "health",
-        "start": 3.618,
-        "end": 3.917
+        "start": 2.92,
+        "end": 3.16
       },
       {
         "text": "companion",
-        "start": 3.93,
-        "end": 4.516
+        "start": 3.16,
+        "end": 3.72
       },
       {
         "text": "built",
-        "start": 4.685,
-        "end": 4.946
+        "start": 4.14,
+        "end": 4.42
       },
       {
         "text": "with",
-        "start": 4.959,
-        "end": 5.102
+        "start": 4.42,
+        "end": 4.66
       },
       {
         "text": "Flutter",
-        "start": 5.115,
-        "end": 5.506
+        "start": 4.66,
+        "end": 5.0
       },
       {
         "text": "and",
-        "start": 5.519,
-        "end": 5.727
+        "start": 5.0,
+        "end": 5.22
       },
       {
         "text": "Firebase",
-        "start": 5.74,
-        "end": 6.521
+        "start": 5.22,
+        "end": 5.5
       },
       {
         "text": "ServeNow",
-        "start": 7.42,
-        "end": 8.058
+        "start": 5.5,
+        "end": 5.78
       },
       {
         "text": "runs",
-        "start": 8.071,
-        "end": 8.422
+        "start": 6.9,
+        "end": 7.2
       },
       {
         "text": "field-service",
-        "start": 8.435,
-        "end": 9.126
+        "start": 7.2,
+        "end": 7.94
       },
       {
         "text": "booking",
-        "start": 9.139,
-        "end": 9.542
+        "start": 7.94,
+        "end": 8.36
       },
       {
         "text": "dispatch",
-        "start": 9.711,
-        "end": 10.297
+        "start": 8.72,
+        "end": 9.02
       },
       {
         "text": "and",
-        "start": 10.558,
-        "end": 10.662
+        "start": 9.38,
+        "end": 9.48
       },
       {
         "text": "invoicing",
-        "start": 10.675,
-        "end": 11.404
+        "start": 9.48,
+        "end": 9.74
       },
       {
         "text": "SmartClinic",
-        "start": 12.303,
-        "end": 13.11
+        "start": 9.74,
+        "end": 10.0
       },
       {
         "text": "handles",
-        "start": 13.123,
-        "end": 13.605
+        "start": 11.38,
+        "end": 11.96
       },
       {
         "text": "clinic",
-        "start": 13.618,
-        "end": 14.021
+        "start": 11.96,
+        "end": 12.3
       },
       {
         "text": "booking",
-        "start": 14.034,
-        "end": 14.412
+        "start": 12.3,
+        "end": 12.7
       },
       {
         "text": "portals",
-        "start": 14.646,
-        "end": 15.258
+        "start": 13.16,
+        "end": 13.46
       },
       {
         "text": "and",
-        "start": 15.402,
-        "end": 15.545
+        "start": 14.06,
+        "end": 14.14
       },
       {
         "text": "queues",
-        "start": 15.558,
-        "end": 16.157
+        "start": 14.14,
+        "end": 14.3
       },
       {
         "text": "StudioFlow",
-        "start": 17.055,
-        "end": 17.941
+        "start": 14.3,
+        "end": 14.46
       },
       {
         "text": "is",
-        "start": 17.954,
-        "end": 18.071
+        "start": 15.66,
+        "end": 15.94
       },
       {
         "text": "a",
-        "start": 18.084,
-        "end": 18.136
+        "start": 15.94,
+        "end": 16.08
       },
       {
         "text": "client",
-        "start": 18.149,
-        "end": 18.592
+        "start": 16.08,
+        "end": 16.36
       },
       {
         "text": "portal",
-        "start": 18.605,
-        "end": 19.034
+        "start": 16.36,
+        "end": 16.78
       },
       {
         "text": "with",
-        "start": 19.256,
-        "end": 19.386
+        "start": 16.78,
+        "end": 17.34
       },
       {
         "text": "Next",
-        "start": 19.399,
-        "end": 19.698
+        "start": 17.34,
+        "end": 17.64
       },
       {
         "text": ".",
-        "start": 19.711,
-        "end": 19.933
+        "start": 17.64,
+        "end": 17.75
       },
       {
         "text": "js",
-        "start": 19.946,
-        "end": 20.493
+        "start": 17.75,
+        "end": 17.86
       },
       {
         "text": "NestJS",
-        "start": 20.623,
-        "end": 21.469
+        "start": 18.42,
+        "end": 18.92
       },
       {
         "text": "and",
-        "start": 21.586,
-        "end": 21.704
+        "start": 19.44,
+        "end": 19.5
       },
       {
         "text": "Supabase",
-        "start": 21.717,
-        "end": 22.511
+        "start": 19.5,
+        "end": 19.75
       },
       {
         "text": "RetailOS",
-        "start": 23.409,
-        "end": 24.243
+        "start": 20.9,
+        "end": 21.4
       },
       {
         "text": "covers",
-        "start": 24.256,
-        "end": 24.581
+        "start": 21.4,
+        "end": 21.88
       },
       {
         "text": "commerce",
-        "start": 24.594,
-        "end": 25.011
+        "start": 21.88,
+        "end": 22.28
       },
       {
         "text": "and",
-        "start": 25.024,
-        "end": 25.18
+        "start": 22.28,
+        "end": 22.64
       },
       {
         "text": "loyalty",
-        "start": 25.193,
-        "end": 25.753
+        "start": 22.64,
+        "end": 23.08
       },
       {
         "text": "And",
-        "start": 26.652,
-        "end": 26.86
+        "start": 23.84,
+        "end": 23.96
       },
       {
         "text": "Uncode",
-        "start": 26.873,
-        "end": 27.316
+        "start": 23.96,
+        "end": 24.42
       },
       {
         "text": "World",
-        "start": 27.329,
-        "end": 27.654
+        "start": 24.42,
+        "end": 24.7
       },
       {
         "text": "is",
-        "start": 27.667,
-        "end": 27.823
+        "start": 24.7,
+        "end": 25.16
       },
       {
         "text": "my",
-        "start": 27.836,
-        "end": 28.058
+        "start": 25.16,
+        "end": 25.36
       },
       {
         "text": "studio",
-        "start": 28.071,
-        "end": 28.709
+        "start": 25.36,
+        "end": 25.53
       }
     ]
   },
@@ -519,233 +519,233 @@
     "words": [
       {
         "text": "This",
-        "start": 0.1,
-        "end": 0.36
+        "start": 0.0,
+        "end": 0.22
       },
       {
         "text": "is",
-        "start": 0.373,
-        "end": 0.478
+        "start": 0.22,
+        "end": 0.34
       },
       {
         "text": "the",
-        "start": 0.491,
-        "end": 0.582
+        "start": 0.34,
+        "end": 0.5
       },
       {
         "text": "toolkit",
-        "start": 0.595,
-        "end": 1.024
+        "start": 0.5,
+        "end": 0.9
       },
       {
         "text": "I",
-        "start": 1.038,
-        "end": 1.142
+        "start": 0.9,
+        "end": 1.14
       },
       {
         "text": "ship",
-        "start": 1.155,
-        "end": 1.428
+        "start": 1.14,
+        "end": 1.34
       },
       {
         "text": "with",
-        "start": 1.441,
-        "end": 1.754
+        "start": 1.34,
+        "end": 1.9
       },
       {
         "text": "React",
-        "start": 2.654,
-        "end": 3.266
+        "start": 1.9,
+        "end": 2.7
       },
       {
         "text": "Next",
-        "start": 3.461,
-        "end": 3.774
+        "start": 3.24,
+        "end": 3.5
       },
       {
         "text": ".",
-        "start": 3.787,
-        "end": 4.034
+        "start": 3.5,
+        "end": 3.65
       },
       {
         "text": "js",
-        "start": 4.047,
-        "end": 4.581
+        "start": 3.65,
+        "end": 3.8
       },
       {
         "text": "and",
-        "start": 4.803,
-        "end": 4.907
+        "start": 3.8,
+        "end": 4.3
       },
       {
         "text": "TypeScript",
-        "start": 4.92,
-        "end": 5.545
+        "start": 4.3,
+        "end": 4.84
       },
       {
         "text": "on",
-        "start": 5.558,
-        "end": 5.649
+        "start": 4.84,
+        "end": 5.02
       },
       {
         "text": "the",
-        "start": 5.662,
-        "end": 5.727
+        "start": 5.02,
+        "end": 5.14
       },
       {
         "text": "front",
-        "start": 5.74,
-        "end": 6.079
+        "start": 5.14,
+        "end": 5.3
       },
       {
         "text": "end",
-        "start": 6.092,
-        "end": 6.508
+        "start": 5.3,
+        "end": 5.78
       },
       {
         "text": "Flutter",
-        "start": 7.407,
-        "end": 7.849
+        "start": 5.78,
+        "end": 6.6
       },
       {
         "text": "and",
-        "start": 7.862,
-        "end": 8.071
+        "start": 6.6,
+        "end": 6.88
       },
       {
         "text": "Firebase",
-        "start": 8.084,
-        "end": 8.67
+        "start": 6.88,
+        "end": 7.46
       },
       {
         "text": "for",
-        "start": 8.683,
-        "end": 8.787
+        "start": 7.46,
+        "end": 7.66
       },
       {
         "text": "mobile",
-        "start": 8.8,
-        "end": 9.568
+        "start": 7.66,
+        "end": 8.1
       },
       {
         "text": "Node",
-        "start": 10.467,
-        "end": 10.974
+        "start": 8.1,
+        "end": 9.02
       },
       {
         "text": "Prisma",
-        "start": 11.157,
-        "end": 11.586
+        "start": 9.44,
+        "end": 10.04
       },
       {
         "text": "PostgreSQL",
-        "start": 11.834,
-        "end": 13.071
+        "start": 10.32,
+        "end": 10.84
       },
       {
         "text": "and",
-        "start": 13.292,
-        "end": 13.422
+        "start": 10.84,
+        "end": 11.46
       },
       {
         "text": "Laravel",
-        "start": 13.435,
-        "end": 13.93
+        "start": 11.46,
+        "end": 11.84
       },
       {
         "text": "on",
-        "start": 13.943,
-        "end": 14.034
+        "start": 11.84,
+        "end": 12.16
       },
       {
         "text": "the",
-        "start": 14.047,
-        "end": 14.126
+        "start": 12.16,
+        "end": 12.3
       },
       {
         "text": "server",
-        "start": 14.139,
-        "end": 14.685
+        "start": 12.3,
+        "end": 12.7
       },
       {
         "text": "AWS",
-        "start": 15.584,
-        "end": 16.456
+        "start": 13.44,
+        "end": 14.12
       },
       {
         "text": "and",
-        "start": 16.469,
-        "end": 16.613
+        "start": 14.12,
+        "end": 14.8
       },
       {
         "text": "Vercel",
-        "start": 16.626,
-        "end": 17.029
+        "start": 14.8,
+        "end": 15.24
       },
       {
         "text": "to",
-        "start": 17.042,
-        "end": 17.146
+        "start": 15.24,
+        "end": 15.6
       },
       {
         "text": "put",
-        "start": 17.159,
-        "end": 17.355
+        "start": 15.6,
+        "end": 15.76
       },
       {
         "text": "it",
-        "start": 17.368,
-        "end": 17.472
+        "start": 15.76,
+        "end": 15.9
       },
       {
         "text": "live",
-        "start": 17.485,
-        "end": 17.98
+        "start": 15.9,
+        "end": 16.22
       },
       {
         "text": "I",
-        "start": 18.878,
-        "end": 19.008
+        "start": 16.88,
+        "end": 17.22
       },
       {
         "text": "design",
-        "start": 19.021,
-        "end": 19.425
+        "start": 17.22,
+        "end": 17.52
       },
       {
         "text": "the",
-        "start": 19.438,
-        "end": 19.542
+        "start": 17.52,
+        "end": 17.74
       },
       {
         "text": "interface",
-        "start": 19.555,
-        "end": 20.167
+        "start": 17.74,
+        "end": 18.2
       },
       {
         "text": "as",
-        "start": 20.389,
-        "end": 20.519
+        "start": 18.2,
+        "end": 19.02
       },
       {
         "text": "well",
-        "start": 20.532,
-        "end": 20.766
+        "start": 19.02,
+        "end": 19.2
       },
       {
         "text": "as",
-        "start": 20.779,
-        "end": 20.857
+        "start": 19.2,
+        "end": 19.34
       },
       {
         "text": "the",
-        "start": 20.87,
-        "end": 20.961
+        "start": 19.34,
+        "end": 19.5
       },
       {
         "text": "code",
-        "start": 20.974,
-        "end": 21.508
+        "start": 19.5,
+        "end": 19.78
       }
     ]
   },
@@ -754,268 +754,268 @@
     "words": [
       {
         "text": "I'm",
-        "start": 0.1,
-        "end": 0.308
+        "start": 0.0,
+        "end": 0.3
       },
       {
         "text": "a",
-        "start": 0.321,
-        "end": 0.373
+        "start": 0.3,
+        "end": 0.42
       },
       {
         "text": "graphic",
-        "start": 0.386,
-        "end": 0.751
+        "start": 0.42,
+        "end": 0.64
       },
       {
         "text": "designer",
-        "start": 0.764,
-        "end": 1.246
+        "start": 0.64,
+        "end": 1.06
       },
       {
         "text": "at",
-        "start": 1.259,
-        "end": 1.389
+        "start": 1.06,
+        "end": 1.32
       },
       {
         "text": "UK",
-        "start": 1.402,
-        "end": 1.793
+        "start": 1.32,
+        "end": 1.7
       },
       {
         "text": "Digi",
-        "start": 1.806,
-        "end": 2.092
+        "start": 1.7,
+        "end": 2.0
       },
       {
         "text": "Tech",
-        "start": 2.105,
-        "end": 2.418
+        "start": 2.0,
+        "end": 2.2
       },
       {
         "text": "working",
-        "start": 2.652,
-        "end": 3.017
+        "start": 2.82,
+        "end": 3.02
       },
       {
         "text": "between",
-        "start": 3.03,
-        "end": 3.407
+        "start": 3.02,
+        "end": 3.38
       },
       {
         "text": "marketing",
-        "start": 3.42,
-        "end": 3.941
+        "start": 3.38,
+        "end": 3.76
       },
       {
         "text": "and",
-        "start": 3.954,
-        "end": 4.045
+        "start": 3.76,
+        "end": 4.12
       },
       {
         "text": "engineering",
-        "start": 4.058,
-        "end": 4.801
+        "start": 4.12,
+        "end": 4.37
       },
       {
         "text": "Before",
-        "start": 5.701,
-        "end": 6.079
+        "start": 5.52,
+        "end": 5.72
       },
       {
         "text": "that",
-        "start": 6.092,
-        "end": 6.43
+        "start": 5.72,
+        "end": 6.0
       },
       {
         "text": "I",
-        "start": 6.652,
-        "end": 6.717
+        "start": 6.32,
+        "end": 6.48
       },
       {
         "text": "helped",
-        "start": 6.73,
-        "end": 7.055
+        "start": 6.48,
+        "end": 6.66
       },
       {
         "text": "run",
-        "start": 7.068,
-        "end": 7.264
+        "start": 6.66,
+        "end": 6.86
       },
       {
         "text": "The",
-        "start": 7.277,
-        "end": 7.355
+        "start": 6.86,
+        "end": 7.0
       },
       {
         "text": "Study",
-        "start": 7.368,
-        "end": 7.667
+        "start": 7.0,
+        "end": 7.22
       },
       {
         "text": "Room",
-        "start": 7.68,
-        "end": 7.993
+        "start": 7.22,
+        "end": 7.46
       },
       {
         "text": "tuition",
-        "start": 8.006,
-        "end": 8.448
+        "start": 7.46,
+        "end": 7.76
       },
       {
         "text": "centre",
-        "start": 8.461,
-        "end": 8.878
+        "start": 7.76,
+        "end": 8.24
       },
       {
         "text": "and",
-        "start": 9.139,
-        "end": 9.295
+        "start": 8.7,
+        "end": 8.86
       },
       {
         "text": "as",
-        "start": 9.308,
-        "end": 9.399
+        "start": 8.86,
+        "end": 9.0
       },
       {
         "text": "an",
-        "start": 9.412,
-        "end": 9.503
+        "start": 9.0,
+        "end": 9.14
       },
       {
         "text": "intern",
-        "start": 9.516,
-        "end": 9.933
+        "start": 9.14,
+        "end": 9.48
       },
       {
         "text": "I",
-        "start": 9.946,
-        "end": 10.037
+        "start": 9.48,
+        "end": 9.82
       },
       {
         "text": "built",
-        "start": 10.05,
-        "end": 10.376
+        "start": 9.82,
+        "end": 9.98
       },
       {
         "text": "an",
-        "start": 10.389,
-        "end": 10.532
+        "start": 9.98,
+        "end": 10.18
       },
       {
         "text": "ERP-style",
-        "start": 10.545,
-        "end": 11.469
+        "start": 10.18,
+        "end": 10.88
       },
       {
         "text": "system",
-        "start": 11.482,
-        "end": 11.886
+        "start": 10.88,
+        "end": 11.26
       },
       {
         "text": "there",
-        "start": 11.899,
-        "end": 12.042
+        "start": 11.26,
+        "end": 11.56
       },
       {
         "text": "with",
-        "start": 12.055,
-        "end": 12.237
+        "start": 11.56,
+        "end": 11.98
       },
       {
         "text": "Laravel",
-        "start": 12.251,
-        "end": 12.758
+        "start": 11.98,
+        "end": 12.38
       },
       {
         "text": "and",
-        "start": 12.771,
-        "end": 12.85
+        "start": 12.38,
+        "end": 12.66
       },
       {
         "text": "MySQL",
-        "start": 12.863,
-        "end": 13.917
+        "start": 12.66,
+        "end": 12.94
       },
       {
         "text": "I",
-        "start": 14.816,
-        "end": 14.985
+        "start": 13.74,
+        "end": 13.9
       },
       {
         "text": "studied",
-        "start": 14.998,
-        "end": 15.428
+        "start": 13.9,
+        "end": 14.2
       },
       {
         "text": "at",
-        "start": 15.441,
-        "end": 15.48
+        "start": 14.2,
+        "end": 14.46
       },
       {
         "text": "the",
-        "start": 15.493,
-        "end": 15.571
+        "start": 14.46,
+        "end": 14.58
       },
       {
         "text": "University",
-        "start": 15.584,
-        "end": 16.339
+        "start": 14.58,
+        "end": 15.06
       },
       {
         "text": "of",
-        "start": 16.352,
-        "end": 16.443
+        "start": 15.06,
+        "end": 15.54
       },
       {
         "text": "East",
-        "start": 16.456,
-        "end": 16.691
+        "start": 15.54,
+        "end": 15.92
       },
       {
         "text": "London",
-        "start": 16.704,
-        "end": 17.133
+        "start": 15.92,
+        "end": 16.2
       },
       {
         "text": "and",
-        "start": 17.342,
-        "end": 17.472
+        "start": 17.08,
+        "end": 17.54
       },
       {
         "text": "I",
-        "start": 17.485,
-        "end": 17.563
+        "start": 17.54,
+        "end": 17.66
       },
       {
         "text": "did",
-        "start": 17.576,
-        "end": 17.771
+        "start": 17.66,
+        "end": 17.84
       },
       {
         "text": "my",
-        "start": 17.784,
-        "end": 18.006
+        "start": 17.84,
+        "end": 18.08
       },
       {
         "text": "engineering",
-        "start": 18.019,
-        "end": 18.657
+        "start": 18.08,
+        "end": 18.6
       },
       {
         "text": "degree",
-        "start": 18.67,
-        "end": 19.086
+        "start": 18.6,
+        "end": 19.18
       },
       {
         "text": "in",
-        "start": 19.099,
-        "end": 19.217
+        "start": 19.18,
+        "end": 19.98
       },
       {
         "text": "Ahmedabad",
-        "start": 19.23,
-        "end": 20.037
+        "start": 19.98,
+        "end": 20.27
       }
     ]
   },
@@ -1024,128 +1024,128 @@
     "words": [
       {
         "text": "The",
-        "start": 0.1,
-        "end": 0.256
+        "start": 0.0,
+        "end": 0.12
       },
       {
         "text": "CV",
-        "start": 0.269,
-        "end": 0.686
+        "start": 0.12,
+        "end": 0.4
       },
       {
         "text": "has",
-        "start": 0.699,
-        "end": 0.868
+        "start": 0.4,
+        "end": 0.7
       },
       {
         "text": "the",
-        "start": 0.881,
-        "end": 0.972
+        "start": 0.7,
+        "end": 0.88
       },
       {
         "text": "same",
-        "start": 0.985,
-        "end": 1.272
+        "start": 0.88,
+        "end": 1.1
       },
       {
         "text": "facts",
-        "start": 1.285,
-        "end": 1.741
+        "start": 1.1,
+        "end": 1.56
       },
       {
         "text": "ready",
-        "start": 1.91,
-        "end": 2.144
+        "start": 1.98,
+        "end": 2.08
       },
       {
         "text": "to",
-        "start": 2.157,
-        "end": 2.261
+        "start": 2.08,
+        "end": 2.3
       },
       {
         "text": "download",
-        "start": 2.275,
-        "end": 3.082
+        "start": 2.3,
+        "end": 2.49
       },
       {
         "text": "It's",
-        "start": 3.982,
-        "end": 4.217
+        "start": 3.46,
+        "end": 3.62
       },
       {
         "text": "print-ready",
-        "start": 4.23,
-        "end": 4.816
+        "start": 3.62,
+        "end": 4.62
       },
       {
         "text": "A4",
-        "start": 4.829,
-        "end": 5.428
+        "start": 3.82,
+        "end": 4.62
       },
       {
         "text": "and",
-        "start": 5.688,
-        "end": 5.805
+        "start": 5.08,
+        "end": 5.28
       },
       {
         "text": "the",
-        "start": 5.818,
-        "end": 5.896
+        "start": 5.28,
+        "end": 5.4
       },
       {
         "text": "links",
-        "start": 5.909,
-        "end": 6.17
+        "start": 5.4,
+        "end": 5.6
       },
       {
         "text": "stay",
-        "start": 6.183,
-        "end": 6.404
+        "start": 5.6,
+        "end": 5.96
       },
       {
         "text": "clickable",
-        "start": 6.417,
-        "end": 7.003
+        "start": 5.96,
+        "end": 6.19
       },
       {
         "text": "Take",
-        "start": 7.902,
-        "end": 8.175
+        "start": 7.18,
+        "end": 7.3
       },
       {
         "text": "the",
-        "start": 8.188,
-        "end": 8.279
+        "start": 7.3,
+        "end": 7.46
       },
       {
         "text": "PDF",
-        "start": 8.292,
-        "end": 9.021
+        "start": 7.46,
+        "end": 7.8
       },
       {
         "text": "or",
-        "start": 9.217,
-        "end": 9.386
+        "start": 8.36,
+        "end": 8.46
       },
       {
         "text": "open",
-        "start": 9.399,
-        "end": 9.724
+        "start": 8.46,
+        "end": 8.72
       },
       {
         "text": "the",
-        "start": 9.738,
-        "end": 9.829
+        "start": 8.72,
+        "end": 8.84
       },
       {
         "text": "HTML",
-        "start": 9.842,
-        "end": 10.571
+        "start": 8.84,
+        "end": 9.24
       },
       {
         "text": "version",
-        "start": 10.584,
-        "end": 11.092
+        "start": 9.24,
+        "end": 9.47
       }
     ]
   },
@@ -1154,143 +1154,143 @@
     "words": [
       {
         "text": "If",
-        "start": 0.1,
-        "end": 0.321
+        "start": 0.0,
+        "end": 0.12
       },
       {
         "text": "you'd",
-        "start": 0.334,
-        "end": 0.478
+        "start": 0.12,
+        "end": 0.28
       },
       {
         "text": "like",
-        "start": 0.491,
-        "end": 0.673
+        "start": 0.28,
+        "end": 0.44
       },
       {
         "text": "to",
-        "start": 0.686,
-        "end": 0.777
+        "start": 0.44,
+        "end": 0.62
       },
       {
         "text": "work",
-        "start": 0.79,
-        "end": 1.077
+        "start": 0.62,
+        "end": 0.82
       },
       {
         "text": "together",
-        "start": 1.09,
-        "end": 1.558
+        "start": 0.82,
+        "end": 1.32
       },
       {
         "text": "email",
-        "start": 1.702,
-        "end": 2.157
+        "start": 2.2,
+        "end": 2.24
       },
       {
         "text": "is",
-        "start": 2.17,
-        "end": 2.288
+        "start": 2.2,
+        "end": 2.54
       },
       {
         "text": "the",
-        "start": 2.301,
-        "end": 2.392
+        "start": 2.54,
+        "end": 2.72
       },
       {
         "text": "fastest",
-        "start": 2.405,
-        "end": 2.978
+        "start": 2.72,
+        "end": 3.06
       },
       {
         "text": "way",
-        "start": 2.991,
-        "end": 3.16
+        "start": 3.06,
+        "end": 3.48
       },
       {
         "text": "to",
-        "start": 3.173,
-        "end": 3.316
+        "start": 3.48,
+        "end": 3.68
       },
       {
         "text": "reach",
-        "start": 3.329,
-        "end": 3.616
+        "start": 3.68,
+        "end": 3.9
       },
       {
         "text": "me",
-        "start": 3.629,
-        "end": 3.889
+        "start": 3.9,
+        "end": 4.09
       },
       {
         "text": "I'm",
-        "start": 4.79,
-        "end": 5.024
+        "start": 5.0,
+        "end": 5.34
       },
       {
         "text": "on",
-        "start": 5.037,
-        "end": 5.193
+        "start": 5.34,
+        "end": 5.48
       },
       {
         "text": "London",
-        "start": 5.206,
-        "end": 5.571
+        "start": 5.48,
+        "end": 5.82
       },
       {
         "text": "time",
-        "start": 5.584,
-        "end": 6.105
+        "start": 5.82,
+        "end": 6.02
       },
       {
         "text": "You'll",
-        "start": 7.003,
-        "end": 7.277
+        "start": 7.4,
+        "end": 7.52
       },
       {
         "text": "also",
-        "start": 7.29,
-        "end": 7.615
+        "start": 7.52,
+        "end": 7.82
       },
       {
         "text": "find",
-        "start": 7.628,
-        "end": 7.967
+        "start": 7.82,
+        "end": 8.16
       },
       {
         "text": "me",
-        "start": 7.98,
-        "end": 8.097
+        "start": 8.16,
+        "end": 8.42
       },
       {
         "text": "on",
-        "start": 8.11,
-        "end": 8.253
+        "start": 8.42,
+        "end": 8.7
       },
       {
         "text": "GitHub",
-        "start": 8.266,
-        "end": 8.774
+        "start": 8.7,
+        "end": 9.14
       },
       {
         "text": "LinkedIn",
-        "start": 9.008,
-        "end": 9.516
+        "start": 9.98,
+        "end": 10.2
       },
       {
         "text": "and",
-        "start": 9.685,
-        "end": 9.816
+        "start": 11.04,
+        "end": 11.14
       },
       {
         "text": "Uncode",
-        "start": 9.829,
-        "end": 10.284
+        "start": 11.14,
+        "end": 11.62
       },
       {
         "text": "World",
-        "start": 10.297,
-        "end": 10.844
+        "start": 11.62,
+        "end": 11.77
       }
     ]
   }

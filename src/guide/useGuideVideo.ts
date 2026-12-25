@@ -22,6 +22,7 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
   const sectionRef = useRef(sectionId)
   const tourRef = useRef(false)
   const tokenRef = useRef(0)
+  const speakingRef = useRef(false)
 
   sectionRef.current = sectionId
 
@@ -36,36 +37,18 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
       const clip = clipForSection(id)
       setCaptionId(id)
       const player = playerRef.current
-      if (!clip || !player) {
-        player?.showIdle()
+      if (!player) {
+        speakingRef.current = false
         setSpeaking(false)
-        if (tourRef.current) {
-          window.setTimeout(() => {
-            if (!tourRef.current) return
-            const current = sectionIds.indexOf(id)
-            const next = sectionIds[current + 1]
-            if (!next) {
-              tourRef.current = false
-              setTouring(false)
-              return
-            }
-            document.getElementById(next)?.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start',
-            })
-            window.setTimeout(() => {
-              if (!tourRef.current) return
-              void playSection(next, modeRef.current === 'live')
-            }, 420)
-          }, 900)
-        }
         return
       }
 
+      speakingRef.current = true
       setSpeaking(true)
       const result = await player.playClip(clip, { sound })
       if (token !== tokenRef.current) return
       if (result === 'blocked') {
+        speakingRef.current = false
         setSpeaking(false)
         return
       }
@@ -83,6 +66,7 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
   )
 
   const handleEnded = useCallback(() => {
+    speakingRef.current = false
     setSpeaking(false)
     playerRef.current?.showIdle()
     if (!tourRef.current) return
@@ -112,6 +96,7 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
   }, [])
 
   useEffect(() => {
+    if (speakingRef.current) return
     setCaptionId(sectionId)
   }, [sectionId])
 
@@ -157,7 +142,7 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
   const toggleMute = useCallback(async () => {
     if (modeRef.current === 'blocked' || needsUnmute) {
       playerRef.current?.setMuted(false)
-      await playSection(sectionRef.current === 'resume' ? 'about' : sectionRef.current, true)
+      await playSection(sectionRef.current, true)
       return
     }
     if (modeRef.current === 'live') {
@@ -180,6 +165,7 @@ export function useGuideVideo(sectionId: SectionId, playerRef: RefObject<PixarVi
       tourRef.current = false
       setTouring(false)
       tokenRef.current += 1
+      speakingRef.current = false
       playerRef.current?.showIdle()
       setSpeaking(false)
       return
