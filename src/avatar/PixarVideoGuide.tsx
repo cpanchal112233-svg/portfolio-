@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { CLIP_SRC, SECTION_CLIPS, type VideoClipId } from './clips'
+import { CLIP_DURATION, CLIP_SRC, SECTION_CLIPS, type VideoClipId } from './clips'
 
 export type PixarVideoHandle = {
   playClip: (clip: VideoClipId, options: { sound: boolean }) => Promise<'playing' | 'muted' | 'blocked'>
@@ -228,9 +228,13 @@ export const PixarVideoGuide = forwardRef<PixarVideoHandle, PixarVideoGuideProps
     const timer = window.setInterval(() => {
       const section = sectionRef.current
       if (!section || clipRef.current === 'idle' || finishedRef.current) return
+      const duration =
+        Number.isFinite(section.duration) && section.duration > 0
+          ? section.duration
+          : CLIP_DURATION[clipRef.current]
       const finished =
         section.ended ||
-        (section.paused && section.duration > 0 && section.currentTime >= section.duration - 0.12)
+        (section.paused && duration > 0 && section.currentTime >= duration - 0.12)
       if (finished) notifyEnded()
     }, 200)
     return () => window.clearInterval(timer)
